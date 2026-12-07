@@ -1,11 +1,6 @@
 import type { Metadata } from "next";
 import { DM_Sans, DM_Mono } from "next/font/google";
-import TopBar from "@/components/layout/TopBar";
-import SiteHeader from "@/components/layout/SiteHeader";
-import SiteFooter from "@/components/layout/SiteFooter";
-import ScrollTop from "@/components/layout/ScrollTop";
 import MetaPixel from "@/components/layout/MetaPixel";
-import "./globals.css";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -27,6 +22,12 @@ export const metadata: Metadata = {
     "Creatolive is a result-oriented digital marketing agency. We help ambitious brands scale with web and app development, SEO, Google/Meta ads, social media and branding.",
 };
 
+/**
+ * Root layout: only what every page shares, the <html> shell, fonts and the
+ * Meta Pixel. The site chrome (header, footer, global styles) lives in
+ * app/(site)/layout.tsx; standalone ad landing pages live in app/(landing)/
+ * and bring their own styles, so the two never mix.
+ */
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -34,18 +35,7 @@ export default function RootLayout({
   return (
     <html lang="en-US" className={`${dmSans.variable} ${dmMono.variable}`}>
       <body>
-        <a className="skip-link" href="#main">
-          Skip to content
-        </a>
-        {/* Lifted out of the flow so the page background runs behind it —
-            see `.page-top` in app/styles/header.css. */}
-        <div className="page-top">
-          <TopBar />
-          <SiteHeader />
-        </div>
-        <main id="main">{children}</main>
-        <SiteFooter />
-        <ScrollTop />
+        {children}
         <MetaPixel />
       </body>
     </html>
