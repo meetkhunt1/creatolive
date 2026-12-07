@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- static export, plain <img> like the rest of the site */
 import type { Metadata } from "next";
+import ApplyForm from "./ApplyForm";
 import LandingScripts from "./LandingScripts";
 import "./landing.css";
 
@@ -18,9 +19,6 @@ const VIDEO_THUMB = ""; // e.g. "/meta-ads/video-thumb.jpg"
 const ABOUT_PHOTO = ""; // e.g. "/meta-ads/harsh.jpg"
 const CALL_SHOTS: string[] = []; // e.g. ["/meta-ads/call-1.jpg", ...], up to 12
 const RESULT_SHOTS = [8, 1, 2, 3, 4, 5, 6, 7, 9].map((n) => `/meta-ads/results/result-${n}.jpg`);
-
-/** Where every "Apply" / "Book now" button goes. */
-const APPLY_HREF = "#apply";
 
 const builtFor = [
   "Stock brokers & sub-brokers who want new investors and account openings every day",
@@ -107,14 +105,14 @@ const faqs = [
   ["Will the leads be from my city?", "Yes. We target the locations you want, whether that’s a city, a few areas, a state or the whole country."],
   ["What will my cost per lead be?", "It depends on your industry, location and offer. We focus on bringing your cost per lead down over time while keeping quality high."],
   ["How much ad spend is required?", "It depends on how many leads you need every day. We’ll recommend a starting budget on the call based on your business and goals."],
-  ["Why do i have to pay ₹49?", "The small fee filters out people who aren’t serious, so we can give our full attention to business owners who are ready to grow."],
 ];
 
-function Cta({ id, className = "cta" }: { id?: string; className?: string }) {
+/** Every "Apply" button opens the form popup (see ApplyForm). */
+function Cta({ className = "cta" }: { className?: string }) {
   return (
-    <a href={APPLY_HREF} className={className} id={id}>
+    <button type="button" className={className} data-apply>
       Apply To Work With Us
-    </a>
+    </button>
   );
 }
 
@@ -331,7 +329,7 @@ export default function MetaAdsLanding() {
             ))}
           </div>
 
-          <Cta className="cta reveal" id="apply" />
+          <Cta className="cta reveal" />
         </section>
       </main>
 
@@ -356,21 +354,7 @@ export default function MetaAdsLanding() {
         <p className="copy">Copyright © {new Date().getFullYear()} Creatolive. All Rights Reserved.</p>
       </footer>
 
-      {/* ============ STICKY BAR ============ */}
-      <div className="sticky-bar" id="stickyBar">
-        <div className="sticky-inner">
-          <p>Apply To Work With Us - Just ₹99</p>
-          <a href={APPLY_HREF} className="book-btn">
-            BOOK NOW{" "}
-            <span className="arrow-box">
-              <svg viewBox="0 0 10 10" width="10" height="10">
-                <path d="M3 1l5 4-5 4z" fill="currentColor" />
-              </svg>
-            </span>
-          </a>
-        </div>
-      </div>
-
+      <ApplyForm />
       <LandingScripts />
     </div>
   );

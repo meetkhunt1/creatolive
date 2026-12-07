@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 /**
  * Port of the landing page's original script.js: click-to-play video, FAQ
- * accordion, reveal-on-scroll and the sticky bottom bar. It works on the
+ * accordion, and reveal-on-scroll. It works on the
  * server-rendered markup, so the page itself stays a static server component.
  */
 export default function LandingScripts() {
@@ -76,13 +76,6 @@ export default function LandingScripts() {
     } else {
       reveals.forEach((el) => el.classList.add("in"));
     }
-
-    /* ---------- Sticky bottom bar ---------- */
-    const bar = document.getElementById("stickyBar");
-    const onScroll = () => bar?.classList.toggle("show", window.scrollY > 300);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    cleanups.push(() => window.removeEventListener("scroll", onScroll));
 
     return () => cleanups.forEach((fn) => fn());
   }, []);
