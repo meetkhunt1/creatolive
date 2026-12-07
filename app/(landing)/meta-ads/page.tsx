@@ -11,14 +11,15 @@ export const metadata: Metadata = {
 };
 
 /* ------------------------------------------------------------------
-   Media. Files go in /public/meta-ads/. Leave a value empty ("" or [])
+   Media. Files go in /public/landing/meta-ads/ (not /public/meta-ads, which
+   would clash with the page URL on Apache). Leave a value empty ("" or [])
    until the file exists, and the page shows its placeholder instead.
    ------------------------------------------------------------------ */
-const VIDEO_SRC = ""; // e.g. "/meta-ads/video.mp4"
-const VIDEO_THUMB = ""; // e.g. "/meta-ads/video-thumb.jpg"
-const ABOUT_PHOTO = ""; // e.g. "/meta-ads/harsh.jpg"
-const CALL_SHOTS: string[] = []; // e.g. ["/meta-ads/call-1.jpg", ...], up to 12
-const RESULT_SHOTS = [8, 1, 2, 3, 4, 5, 6, 7, 9].map((n) => `/meta-ads/results/result-${n}.jpg`);
+const VIDEO_SRC = ""; // e.g. "/landing/meta-ads/video.mp4"
+const VIDEO_THUMB = ""; // e.g. "/landing/meta-ads/video-thumb.jpg"
+const ABOUT_PHOTO = ""; // e.g. "/landing/meta-ads/harsh.jpg"
+const CALL_SHOTS: string[] = []; // e.g. ["/landing/meta-ads/call-1.jpg", ...], up to 12
+const RESULT_SHOTS = [8, 1, 2, 3, 4, 5, 6, 7, 9].map((n) => `/landing/meta-ads/results/result-${n}.jpg`);
 
 const builtFor = [
   "Stock brokers & sub-brokers who want new investors and account openings every day",
