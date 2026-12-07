@@ -8,7 +8,8 @@ import { useEffect, useRef, useState } from "react";
  * Zapier/Make webhook. Until this is set, the form tells the visitor it could
  * not be sent rather than pretending it was.
  */
-const SUBMIT_TO = "";
+const SUBMIT_TO =
+  "https://script.google.com/macros/s/AKfycbzIYF5ioSHPd40h38YZ9tQBr_Au6B3Ql0SHnnCGtzh_HOu7151dhsPI9PWkcFOkmlpA/exec";
 
 export const businessTypes = [
   "Stock broker / sub-broker",
