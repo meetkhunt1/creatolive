@@ -1,20 +1,6 @@
 import type { Metadata } from "next";
-import { DM_Sans, DM_Mono } from "next/font/google";
 import MetaPixel from "@/components/layout/MetaPixel";
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-dm-sans",
-  display: "swap",
-});
-
-const dmMono = DM_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-dm-mono",
-  display: "swap",
-});
+import "./fonts.css";
 
 export const metadata: Metadata = {
   title: "Digital Marketing & Web Development Agency | Creatolive",
@@ -31,9 +17,8 @@ export const metadata: Metadata = {
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  // Font variables sit on <html> because the tokens in :root reference them.
   return (
-    <html lang="en-US" className={`${dmSans.variable} ${dmMono.variable}`}>
+    <html lang="en-US">
       <body>
         {children}
         <MetaPixel />
