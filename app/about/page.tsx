@@ -7,21 +7,25 @@ import TileSection from "@/components/home/TileSection";
 import Clients from "@/components/home/Clients";
 import CtaBand from "@/components/portfolio/CtaBand";
 import { aboutClosing, aboutIntro, aboutProcess } from "@/lib/about-content";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About | Creatolive",
+export const metadata: Metadata = pageMetadata({
+  title: "About Us — Digital Growth Agency",
   description:
-    "Creatolive is a growth studio building websites, apps and campaigns for ambitious brands. Meet the team and see how we work.",
-};
+    "Creatolive helps businesses grow digitally with websites, Meta Ads, SEO and apps, from one in-house team based in Rajkot. See who we are and how we work.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "About", path: "/about" }])} />
       <section className="page-intro">
         <div className="container">
           <div className="page-intro__grid">
             <div>
-              <h4 className="tagline">{aboutIntro.tagline}</h4>
+              <p className="tagline">{aboutIntro.tagline}</p>
               <h1 className="title page-intro__title">{aboutIntro.title}</h1>
               {aboutIntro.paragraphs.map((text) => (
                 <p key={text.slice(0, 28)}>{text}</p>

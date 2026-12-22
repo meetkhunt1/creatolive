@@ -34,7 +34,7 @@ export const serviceCatalog: Service[] = [
     shortName: "Web Development",
     icon: "/icons/svc-custom-web.svg",
     summary:
-      "Custom WordPress, Shopify and micro-system builds — websites that get future customers knocking and a brand people connect with.",
+      "Fast WordPress and Shopify websites that turn visitors into enquiries: the base every other growth channel points to.",
     detail:
       "We build on the platform that suits how you actually sell, then hand it over documented and easy for your team to run without us.",
     featured: true,
@@ -44,9 +44,9 @@ export const serviceCatalog: Service[] = [
     name: "Meta Ads",
     icon: "/icons/svc-travel.svg",
     summary:
-      "Facebook and Instagram campaigns with A/B testing and funnel tracking, so spend is judged on pipeline not impressions.",
+      "Facebook and Instagram campaigns that put you in front of local buyers and bring steady enquiries, judged on leads, not likes.",
     detail:
-      "Creative testing runs continuously, and every campaign reports against revenue rather than reach.",
+      "Creatives are tested and refreshed every month, and every campaign is reported against enquiries and revenue, not reach.",
     featured: true,
   },
   {
@@ -55,7 +55,7 @@ export const serviceCatalog: Service[] = [
     shortName: "Mobile Apps",
     icon: "/icons/svc-woo-plugin.svg",
     summary:
-      "Cross-platform Flutter apps with UI/UX-focused builds, shipped to both stores from a single, maintainable codebase.",
+      "Cross-platform Flutter apps that keep customers coming back, shipped to both stores from one maintainable codebase.",
     detail:
       "One codebase for iOS and Android keeps the build affordable and every later change lands on both platforms at once.",
     featured: true,
@@ -66,7 +66,7 @@ export const serviceCatalog: Service[] = [
     shortName: "SEO",
     icon: "/icons/svc-wp-dev.svg",
     summary:
-      "On-page and off-page SEO, local and national campaigns, plus an SEO content strategy that keeps compounding.",
+      "Local and national SEO that gets you found on Google when buyers search, and keeps bringing traffic month after month.",
     detail:
       "Technical fixes first, then the content plan — the order that gets pages ranking instead of just published.",
     featured: true,
@@ -137,47 +137,47 @@ export const serviceLabels = serviceCatalog.map((service) => ({
 /* ---------- /services page copy ---------------------------- */
 
 export const servicesIntro = {
-  title: "Marketing, Web and App Services Built Around Your Growth",
+  title: "Digital Growth Services, Built Around Your Business",
   description:
-    "Creatolive is a growth studio, not a generalist agency. We go deep on the channels that compound — search, paid media and the website or app they point at — and we run them as one system rather than as separate line items.",
+    "Creatolive helps businesses grow digitally. We go deep on the channels that compound — search, Meta Ads and the website they point to — and run them as one growth plan rather than separate line items.",
 };
 
 export const servicesOverview = {
   tagline: "What We Do",
-  title: "A Focused Set of Services, Delivered by Specialists",
+  title: "Four Services, One Goal: Your Growth",
   description:
-    "Every service below is run by someone senior in that discipline. We would rather do a short list properly than offer everything and subcontract half of it.",
+    "Every service below is run by someone senior in that discipline, and every one is measured by the same thing: how much it grows your business.",
 };
 
 /** "How we work" — the delivery process shown on the services page. */
 export const servicesProcess = {
   tagline: "How We Work",
-  title: "A Clear Process From First Call to Launch",
+  title: "A Clear Path From First Call to Growth",
   description:
     "No open-ended hourly billing and no vanishing project manager. You get a scope, a price and a named person to talk to.",
   steps: [
     {
-      title: "Discovery & Scope",
+      title: "Discovery & Growth Plan",
       icon: "/icons/svc-communication.svg",
-      text: "We start by understanding the business, not the brief. You leave the first call with a written scope and a fixed price rather than an estimate that drifts.",
+      text: "We start by understanding your business and where growth should come from. You leave the first call with a written plan and a fixed price, not an estimate that drifts.",
     },
     {
-      title: "Build & Iterate",
+      title: "Build & Launch",
       icon: "/icons/svc-quality.svg",
       text: "Work lands in reviewable stages so you see progress as it happens and can redirect early, while changes are still cheap to make.",
     },
     {
-      title: "Launch & Support",
+      title: "Grow & Improve",
       icon: "/icons/svc-rapid.svg",
-      text: "We handle the launch, then stay reachable. Questions get answered quickly instead of disappearing into a ticket queue.",
+      text: "After launch we track what is working and keep improving it, with a clear growth report every month and quick answers in between.",
     },
   ],
 };
 
 export const servicesClosing = {
-  title: "Not sure which service you need?",
+  title: "Not sure where to start growing?",
   description:
-    "Tell us the outcome you are chasing and we will tell you honestly what will move it — including when the answer is that you do not need us yet.",
-  primaryCta: { label: "Book A Free Consult", href: "/contact" },
+    "Tell us where your business is today and we will tell you honestly which channel will grow it fastest, including when the answer is that you do not need us yet.",
+  primaryCta: { label: "Book a Free Call", href: "/contact" },
   secondaryCta: { label: "See Our Work", href: "/portfolio" },
 };

@@ -1,5 +1,6 @@
 import { hero } from "@/lib/home-content";
-import { ArrowRightIcon, StarIcon } from "@/components/icons";
+import { StarIcon } from "@/components/icons";
+import HeroBackdrop from "@/components/home/HeroBackdrop";
 
 function Stars() {
   return (
@@ -21,6 +22,7 @@ function Stars() {
 export default function Hero() {
   return (
     <section className="hero" id="hero">
+      <HeroBackdrop />
       <div className="container">
         <div className="hero__inner">
           {hero.eyebrow ? (
@@ -30,13 +32,30 @@ export default function Hero() {
             </p>
           ) : null}
 
-          <h1 className="hero__title">{hero.title}</h1>
+          <h1 className="hero__title">
+            <span className="hero__l1">
+              {hero.titleHighlight && hero.title.includes(hero.titleHighlight) ? (
+                <>
+                  {hero.title.split(hero.titleHighlight)[0]}
+                  <span className="hero__hl">{hero.titleHighlight}</span>
+                  {hero.title.split(hero.titleHighlight).slice(1).join(hero.titleHighlight)}
+                </>
+              ) : (
+                hero.title
+              )}
+            </span>
+            {hero.titleAccent ? (
+              <>
+                {" "}
+                <span className="hero__l2">{hero.titleAccent}</span>
+              </>
+            ) : null}
+          </h1>
           <p className="hero__text">{hero.text}</p>
 
           <div className="hero__actions">
             <a className="btn btn--primary btn--hero" href={hero.primaryCta.href}>
               {hero.primaryCta.label}
-              <ArrowRightIcon />
             </a>
             <a
               className="btn btn--secondary btn--hero"

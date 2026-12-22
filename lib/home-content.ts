@@ -31,8 +31,16 @@ export const brand = {
   phoneHref: "tel:+917574985477",
   email: "info@creatolive.com",
   emailHref: "mailto:info@creatolive.com",
-  /** Optional street address — shown in the footer and top bar when set. */
-  address: "",
+  /** Shown in the footer and on the Rajkot page. Must match the Google
+   *  Business Profile exactly (name, address, phone = "NAP"). */
+  address: "705, Shreeji Empire Near Udgam school 80 Feet, Punit Nagar Rd, Rajkot, Gujarat 360004",
+  /** The same address split up for structured data (schema.org PostalAddress). */
+  streetAddress: "705, Shreeji Empire Near Udgam school 80 Feet, Punit Nagar Rd",
+  locality: "Rajkot",
+  region: "Gujarat",
+  postalCode: "360004",
+  /** Google Business Profile (share link from Google). */
+  mapsUrl: "https://share.google/fOZxlyW6716fbITfq",
   copyright: `© ${new Date().getFullYear()} Creatolive. All rights reserved.`,
   /** Optional award badge shown beside the footer word-mark. */
   awardBadge: null as { src: string; alt: string; href: string } | null,
@@ -43,7 +51,7 @@ export const brand = {
 /** The strip above the header. Set to null to remove the bar entirely; give
  *  it an `href` to make the whole line clickable. */
 export const announcement = {
-  text: "Web, apps, SEO and paid media — run as one system, not separate line items",
+  text: "We help businesses grow digitally: website, Meta Ads and SEO in one growth plan.",
   href: "/services",
 } as { text: string; href?: string } | null;
 
@@ -81,7 +89,7 @@ export const mobileNav = [
 ];
 
 export const servicesMegaMenu = {
-  title: "Full-Funnel Marketing and Development Services for Your Brand",
+  title: "Digital Growth Services for Your Business",
   description:
     "At Creatolive we build the systems that grow revenue — websites and apps that convert, search visibility that compounds, and paid campaigns measured against real business outcomes.",
   /** From the catalog — see lib/services-content.ts. */
@@ -160,11 +168,17 @@ export const resourcesMegaMenu = {
 export const hero = {
   /** Small pill above the headline. Set to null to drop it. Keep the claim to
    *  something the site can stand behind — it is the first thing read. */
-  eyebrow: "Building for growing brands since 2020" as string | null,
-  title: "Result-Oriented Digital Marketing and Development",
-  text: "Welcome to Creatolive 👋 we're a result-oriented agency that focuses on custom work across web development, mobile apps, SEO and paid media.",
-  primaryCta: { label: "Start a Project", href: "/contact" },
-  secondaryCta: { label: "Schedule a Call", href: "/contact" },
+  eyebrow: "Your digital growth partner" as string | null,
+  title: "We help businesses grow digitally.",
+  /** Words inside `title` shown in brand blue. Must match the text exactly;
+   *  set to null for an all-white headline. */
+  titleHighlight: "grow digitally" as string | null,
+  /** Second line of the H1, set in solid brand blue on its own line (the
+   *  reference hero's two-tone headline). Set to null to drop it. */
+  titleAccent: null as string | null,
+  text: "For industrial and service businesses: websites, Meta Ads and SEO that bring more enquiries, from one in-house team.",
+  primaryCta: { label: "Get a Growth Plan", href: "/contact" },
+  secondaryCta: { label: "Book a Free Call", href: "/contact" },
   /** Review badges are off until there are real ratings to point at. Add an
    *  entry here — e.g. { platform: "google", icon: "/icons/google.svg",
    *  label: "GOOGLE REVIEWS" } — and the hero renders the row again. */
@@ -204,11 +218,443 @@ export const platforms = {
   ],
 };
 
+/* ---------- Our work thumbnails ----------------------------- */
+/* 9:16 tiles (360 x 640) of our own work, cropped from meetkhunt.com project
+   images into public/img/work. Shared by the hero wall, the package fans and
+   wall, and the closing band. Mixed order: a photo, then a site page. */
+
+const workTile = (name: string) => `/img/work/${name}.jpg`;
+
+const WORK = [
+  "aavilo-card", "aavilo-pdp-green", "airbond-card", "screen-hanson-of-sonoma",
+  "anix-card", "baby-gains-2", "annex-card", "hume-advertorial-sleep",
+  "baby-gains-1", "kitchen-corner-1", "baby-gains-card", "screen-aavilo",
+  "cc-hume-band-cover", "hanson-1", "cc-pelsbarn-cover", "hume-calculator-bmi",
+  "cc-plateful-cover", "baby-gains-before-after", "hanson-card", "kitchen-corner-fullpage",
+  "hume-cover", "screen-baby-gains", "jadu-card", "hanson-2",
+  "johnson-card", "aavilo-pdp-purple", "kim-lloyd-card", "hume-advertorial-tired",
+  "kitchen-corner-card", "kitchen-corner-2", "luma-cover", "screen-hume-health",
+  "microdot-card", "baby-gains-3", "mumma-mall-card", "hanson-before-after",
+  "rizzo-card", "hume-calculator-bp", "riversol-card", "kitchen-corner-3",
+  "wacky-jackys-card", "replo-card", "baby-gains-mobile", "hanson-3",
+].map(workTile);
+
+/* ---------- Hero backdrop ---------------------------------- */
+/* The moving wall behind the hero: work thumbnails on a tilted 3D plane that
+   rolls slowly, under a fog fade, plus a few blurred "ambient" images for
+   colour. Set `tiles` to [] to turn the wall off. */
+
+export const heroBackdrop = {
+  tiles: WORK,
+  ambient: ["aavilo-card", "kitchen-corner-card", "hanson-card", "jadu-card"].map(workTile),
+};
+
+/* ---------- Proof band (stats) ----------------------------- */
+/* Slanted blue band of headline numbers, third section on the home page.
+   `to` + `prefix` / `suffix` / `decimals` drive the count-up; the rendered
+   text (`prefix + to + suffix`) is what crawlers and no-JS visitors see.
+   Figures match the About page — keep both in step and only publish numbers
+   you can back up. */
+
+export type ProofStat = {
+  to: number;
+  decimals?: number;
+  prefix?: string;
+  suffix?: string;
+  label: string;
+  caption: string;
+};
+
+export const proof = {
+  stats: [
+    {
+      to: 100,
+      suffix: "+",
+      label: "Projects Delivered",
+      caption: "Websites and campaigns that helped businesses grow online",
+    },
+    {
+      to: 2,
+      suffix: "+",
+      label: "Years in Business",
+      caption: "Helping businesses grow online, every single day",
+    },
+    {
+      to: 5,
+      suffix: "+",
+      label: "In-House Specialists",
+      caption: "Senior people doing the work, nothing subcontracted",
+    },
+    {
+      to: 4,
+      label: "Growth Services",
+      caption: "Website, Meta Ads, SEO and apps run as one growth plan",
+    },
+  ] as ProofStat[],
+  caption:
+    "Every figure comes from our own project records, across work for clients in India and abroad.",
+};
+
+/* ---------- Packages / instant quote ------------------------ */
+/* Ported from the design reference's "Our Packages" block, cut to our two
+   offers. Each card has a stepper: `value` is the starting amount, `step`
+   how much one click adds, `max` the cap, `unit` / `unitOne` the label.
+   The order bar totals the selection, and "Get Instant Quote" opens
+   /contact?quote=website:5,smm:12 — the form ticks the matching service and
+   pre-fills the message. No prices are shown; the quote carries them.
+   `fan` images fan out above the number (portrait crops). The SMM fan uses
+   the reference's local-only placeholder tiles (git-ignored); images that
+   fail to load are dropped, so on the live site that fan simply shrinks
+   until our own social posts are added. */
+
+export type QuotePackage = {
+  id: string;
+  /** What the contact form's "I Need Help With" pill is called. */
+  service: string;
+  title: string;
+  value: number;
+  step: number;
+  max: number;
+  unit: string;
+  unitOne: string;
+  /** Fan tiles per unit (default 1), so short counts still fill the fan. */
+  fanPerUnit?: number;
+  forText: string;
+  includes: string[];
+  recommended?: boolean;
+  fan: string[];
+};
+
+const screenshot = (name: string) => `/img/${name}-310x200.png`;
+
+export const packages = {
+  title: "Our Packages",
+  titleAccent: "Get an Instant Quote",
+  intro:
+    "Choose where to start growing: a website, Meta Ads, or both. Set the size you need and we'll send a growth plan with your quote.",
+  items: [
+    {
+      id: "meta",
+      service: "Meta Ads",
+      title: "Meta Ads: Lead Generation",
+      value: 3,
+      step: 1,
+      max: 12,
+      unit: "Months",
+      unitOne: "Month",
+      fanPerUnit: 4,
+      forText:
+        "Businesses that want to grow with a steady flow of new enquiries from Facebook and Instagram.",
+      includes: [
+        "Campaign setup and local targeting",
+        "Lead form and WhatsApp ads",
+        "Fresh ad creatives every month",
+        "Monthly lead report",
+      ],
+      fan: [
+        "aavilo-card", "kitchen-corner-card", "hume-cover", "jadu-card",
+        "baby-gains-card", "cc-pelsbarn-cover", "luma-cover", "rizzo-card",
+        "cc-plateful-cover", "kim-lloyd-card", "microdot-card", "mumma-mall-card",
+      ].map(workTile),
+    },
+    {
+      id: "website",
+      service: "New Website",
+      title: "Website: Launch-Ready Build",
+      value: 5,
+      step: 1,
+      max: 40,
+      unit: "Pages",
+      unitOne: "Page",
+      forText:
+        "Businesses that need a fast website that turns visitors into enquiries, on WordPress or Shopify.",
+      includes: [
+        "Custom design for your brand",
+        "Mobile-first, fast-loading build",
+        "On-page SEO setup",
+        "Launch support and handover",
+      ],
+      recommended: true,
+      fan: [
+        "screen-aavilo", "screen-hanson-of-sonoma", "screen-baby-gains", "screen-hume-health",
+        "aavilo-pdp-green", "kitchen-corner-fullpage", "hume-advertorial-sleep", "hanson-before-after",
+        "baby-gains-before-after", "replo-card", "aavilo-pdp-purple", "hume-calculator-bmi",
+      ].map(workTile),
+    },
+  ] as QuotePackage[],
+  assurance: "Free, no-obligation growth plan and quote.",
+  note: "Pricing comes with your quote.",
+  noteLink: { label: "See all services", href: "/services" },
+  cta: "Get Instant Quote",
+  /** Background wall of thumbnails behind the cards (dimmed). */
+  wall: WORK,
+};
+
+/* ---------- Formula (big mosaic number) --------------------- */
+/* Layout ported from the reference "#formula": two-column header, then a
+   giant number filled with a mosaic of our own work (public/img/work-mosaic.jpg,
+   built from the portfolio cards and site screenshots) that pans slowly,
+   then three numbered steps. `figure` should match a stat you can back up;
+   100+ is the projects figure on the About page. */
+
+export const formula = {
+  title: "Every growth plan starts with 100+ projects of experience.",
+  intro:
+    "Every website we have launched and every campaign we have run shows us what actually grows a business online, and what gets ignored.",
+  body: "So your growth plan starts from what has already worked, shaped around your business and your customers. That gives you a better chance to grow from day one.",
+  figure: "100+",
+  caption: "projects behind every growth plan we write",
+  steps: [
+    {
+      title: "Start from what worked.",
+      text: "Patterns pulled from sites and campaigns that delivered, not from ones that just looked good.",
+    },
+    {
+      title: "Shape it around your business.",
+      text: "Website, ads and content built around your customers, your market and your goals.",
+    },
+    {
+      title: "Grow, then keep improving.",
+      text: "Every launch starts from something proven, then we keep improving it month by month.",
+    },
+  ],
+};
+
+/* ---------- Closing call to action -------------------------- */
+/* Last band before the footer, ported from the reference "#book-call":
+   blue sunburst, headline with a serif accent, a fan of ten work tiles
+   around a dashed "Your next project" card, then one CTA. The fan uses our
+   own project images, so it ships as-is. `titleAccent` is set in blue
+   serif italic, between `titleBefore` and `titleAfter`. */
+
+export const closingCta = {
+  titleBefore: "Ready to",
+  titleAccent: "grow",
+  titleAfter: "your business online?",
+  fanCard: "Your growth starts here",
+  fan: [
+    "aavilo-card", "screen-hanson-of-sonoma", "baby-gains-card", "screen-aavilo",
+    "kitchen-corner-card", "hume-cover", "screen-baby-gains", "jadu-card",
+    "screen-hume-health", "hanson-card",
+  ].map(workTile),
+  lead: "Tell us where your business is today and we'll map out your digital growth plan, with a clear quote.",
+  cta: { label: "Get a Growth Plan", href: "/contact" },
+  note: "No sales pressure. Just a clear plan to grow.",
+};
+
+/* ---------- How digital marketing works (growth flow) -------- */
+/* Four stages on the timeline layout ported from the reference: a card per
+   stage (icon + channel chips), a curve that climbs steadily to the result
+   column, an enquiry notification at the peak, then the stage copy.
+   Icons are file names in public/icons/ui (Phosphor Bold, owner's library). */
+
+export type FlowChip = { icon: string; label: string };
+export type FlowStage = { icon: string; chips: FlowChip[]; key: string; text: string };
+
+export const growthFlow = {
+  title: "How we grow your business online.",
+  intro:
+    "Four steps, run together by one team. Each one feeds the next:",
+  stages: [
+    {
+      icon: "magnifying-glass",
+      chips: [
+        { icon: "google-logo", label: "Google Search" },
+        { icon: "map-pin", label: "Google Maps" },
+        { icon: "star", label: "Reviews" },
+      ],
+      key: "1. Get found",
+      text: "Buyers search for what you sell. SEO and a strong Google Business Profile put you at the top when they do.",
+    },
+    {
+      icon: "megaphone",
+      chips: [
+        { icon: "facebook-logo", label: "Facebook" },
+        { icon: "instagram-logo", label: "Instagram" },
+        { icon: "map-pin", label: "Local targeting" },
+      ],
+      key: "2. Get seen",
+      text: "Meta Ads show your products and services to the right people, by city, industry and interest, before they even search.",
+    },
+    {
+      icon: "browser",
+      chips: [
+        { icon: "desktop", label: "Fast website" },
+        { icon: "browsers", label: "Your work" },
+        { icon: "shield-check", label: "Proof" },
+      ],
+      key: "3. Win trust",
+      text: "Your website shows your products, past work, clients and certifications, so visitors feel safe getting in touch.",
+    },
+    {
+      icon: "chat-circle-dots",
+      chips: [
+        { icon: "phone-call", label: "Calls" },
+        { icon: "whatsapp-logo", label: "WhatsApp" },
+        { icon: "envelope-simple", label: "Forms" },
+      ],
+      key: "4. Get enquiries",
+      text: "Calls, WhatsApp messages and form leads land with you, and every month we report how you are growing and what to do next.",
+    },
+  ] as FlowStage[],
+  toast: {
+    channel: "#enquiries",
+    time: "Mon 10:14",
+    text: "New WhatsApp enquiry: “Please share your rates.”",
+  },
+};
+
+/* ---------- Ad fatigue timeline ----------------------------- */
+/* "Why your results dip every 3 weeks": four columns (thumbnails above,
+   copy below) joined by a cost curve that climbs in week 3, with a team
+   chat notification at the peak. Layout ported from the design reference;
+   the copy is our own. Thumbnails are the reference's local-only placeholder
+   tiles (git-ignored) — swap in our own ad creatives. Column 2 repeats one
+   image on purpose (the same few ads taking all the spend); column 3 greys
+   it out (those ads wearing out); column 4 is empty (waiting on new ones). */
+
+const fatigueTile = workTile;
+
+export const adFatigue = {
+  title: "Why your ad results dip every 3 weeks.",
+  intro:
+    "If you run paid social for your brand, you have probably watched this pattern play out:",
+  fresh: ["jadu-card", "rizzo-card", "luma-cover"].map(fatigueTile),
+  winner: fatigueTile("hume-cover"),
+  steps: [
+    {
+      key: "Week 1:",
+      text: "Fresh creatives go live. Clicks are cheap, engagement is high and your cost per lead settles.",
+    },
+    {
+      key: "Week 2:",
+      text: "A few top ads soak up most of the budget. Frequency climbs and click-through starts to slide.",
+    },
+    {
+      key: "Week 3:",
+      text: "Your winners wear out. Cost per lead jumps and results start to slip.",
+    },
+    {
+      key: "The Usual Fix:",
+      text: "Scramble for new creatives, wait weeks on a freelancer, spend more, and lose the momentum you had built.",
+    },
+  ],
+  toast: {
+    channel: "#marketing",
+    time: "Mon 9:02",
+    text: "Cost per lead is up again on our best ad.",
+  },
+};
+
+/* ---------- Endorsements (client quotes) -------------------- */
+/* Layout ported from the design reference: three cards with a 4:5 work
+   image on top, then two wider quote-only cards with an avatar.
+   Clients are our real portfolio clients; the QUOTES, NAMES AND ROLES ARE
+   EMPTY SLOTS. Fill them with words the client has actually said and agreed
+   to publish. While `publish` is false the section renders on the dev server
+   only and is left out of the production build, so a placeholder can never
+   go live.
+   `media` is a work image (or `video` for a muted loop); the card links to
+   the case study. `logo` (with `ratio` = width / height) is optional; the
+   brand name is shown as a wordmark until one is added. */
+
+export type Endorsement = {
+  brand: string;
+  logo?: { src: string; ratio: number; height: number };
+  quote: string;
+  name: string;
+  role: string;
+  avatar?: string;
+  media?: { image: string; video?: string; href: string; label: string };
+};
+
+export const endorsements = {
+  publish: false,
+  items: [
+    {
+      brand: "Aavilo",
+      quote: "[Aavilo quote: one or two sentences, in the client's words]",
+      name: "[Client name]",
+      role: "[Role], Aavilo",
+      media: { image: "/img/portfolio/aavilo-card.webp", href: "/project/aavilo", label: "See the Aavilo case study" },
+    },
+    {
+      brand: "Baby Gains",
+      quote: "[Baby Gains quote: one or two sentences, in the client's words]",
+      name: "[Client name]",
+      role: "[Role], Baby Gains",
+      media: { image: "/img/portfolio/baby-gains-card.webp", href: "/project/baby-gains", label: "See the Baby Gains case study" },
+    },
+    {
+      brand: "Hanson of Sonoma",
+      quote: "[Hanson of Sonoma quote: one or two sentences, in the client's words]",
+      name: "[Client name]",
+      role: "[Role], Hanson of Sonoma",
+      media: { image: "/img/portfolio/hanson-card.webp", href: "/project/hanson-of-sonoma", label: "See the Hanson of Sonoma case study" },
+    },
+    {
+      brand: "Kitchen Corner",
+      quote: "[Kitchen Corner quote: a longer testimonial fits here, two to four sentences on what working with us was like and what changed]",
+      name: "[Client name]",
+      role: "[Role], Kitchen Corner",
+    },
+    {
+      brand: "[Client brand]",
+      quote: "[Second long quote: another client in their own words, two to four sentences]",
+      name: "[Client name]",
+      role: "[Role], [Company]",
+    },
+  ] as Endorsement[],
+};
+
+/* ---------- Showcase: client logos + film ------------------ */
+/* Second section on the home page, after the hero: a grey logo grid above a
+   video card (teaser loops silently, "Click to watch" plays the full film).
+   Logos are the clients from our company profile ("Our Portfolio" page),
+   cut out as single-colour shapes in public/img/logos and painted through a
+   CSS mask: grey, white on hover (the reference's treatment), so dark and
+   coloured logos all read on the dark page. The film is off until we have
+   our own.
+   `ratio` is the logo's width / height, `height` its display height in px. */
+
+export type ShowcaseLogo = { name: string; src: string; ratio: number; height: number };
+
+export const showcase = {
+  logosLabel: "Businesses we have worked with",
+  logos: [
+    { name: "Chocotown", src: "/img/logos/chocotown.png", ratio: 2.24, height: 37 },
+    { name: "SGFX", src: "/img/logos/sgfx.png", ratio: 2.93, height: 32 },
+    { name: "Market Live", src: "/img/logos/market-live.png", ratio: 2.81, height: 33 },
+    { name: "Anix Industries", src: "/img/logos/anix-industries.png", ratio: 2.39, height: 35 },
+    { name: "Kitchen Corner", src: "/img/logos/kitchen-corner.png", ratio: 2.70, height: 33 },
+    { name: "Velfit", src: "/img/logos/velfit.png", ratio: 1.67, height: 42 },
+    { name: "Maruti Steel", src: "/img/logos/maruti-steel.png", ratio: 1.38, height: 47 },
+    { name: "Aavilo", src: "/img/logos/aavilo.png", ratio: 3.44, height: 30 },
+    { name: "Baby Gains", src: "/img/logos/baby-gains.png", ratio: 0.95, height: 56 },
+    { name: "Hanson of Sonoma", src: "/img/logos/hanson-of-sonoma.png", ratio: 3.04, height: 31 },
+    { name: "Athletic Annex", src: "/img/logos/athletic-annex.png", ratio: 5.19, height: 26 },
+    { name: "Riversol", src: "/img/logos/riversol.png", ratio: 4.59, height: 26 },
+    { name: "Jadu", src: "/img/logos/jadu.png", ratio: 1.92, height: 40 },
+    { name: "Buckle Me Baby", src: "/img/logos/buckle-me-baby.png", ratio: 3.24, height: 30 },
+  ] as ShowcaseLogo[],
+  /** Set to null to drop the video card and keep only the logos.
+   *  Off until we have our own showreel — restore the block below then:
+   *  { teaser: "/video/…-teaser.mp4", full: "/video/….mp4", poster: "/video/….jpg",
+   *    label: "Click to watch", ariaLabel: "Play the Creatolive showreel with sound" } */
+  film: null as {
+    teaser: string;
+    full: string;
+    poster: string;
+    label: string;
+    ariaLabel: string;
+  } | null,
+};
+
 /* ---------- Client logo marquee --------------------------- */
 /* PLACEHOLDER logos — replace with your own client marks. */
 
 export const clients = {
-  title: "Trusted by growing brands since 2020",
+  title: "Trusted by growing brands",
   logos: [
     "/img/de-jour-jeans-logo.png",
     "/img/happy-travels-logo.png",
@@ -241,10 +687,10 @@ export const clients = {
 /* ---------- Services (3 headline tiles) ------------------- */
 
 export const services = {
-  tagline: "Our Services",
-  title: "Digital Marketing, Web and App Development Services",
+  tagline: "Digital Growth Services",
+  title: "Everything You Need to Grow Online",
   description:
-    "At Creatolive we specialise in high-quality digital work tailored to your goals. Our team delivers custom solutions across web development, mobile apps, search and paid media.",
+    "Four services, one goal: growing your business online. We plan and run them together, so every channel brings you more customers.",
   /** The three catalog entries flagged `featured` — names come from there. */
   items: featuredServices.map((service) => ({
     title: service.name,
@@ -569,6 +1015,7 @@ export const footer = {
         { label: "Services", href: "/services" },
         { label: "Portfolio", href: "/portfolio" },
         { label: "Contact", href: "/contact" },
+        { label: "Rajkot Office", href: "/digital-marketing-agency-rajkot" },
         { label: "Blog", href: "/blog" },
         { label: "Careers", href: "/careers" },
         { label: "Reviews", href: "/testimonials" },

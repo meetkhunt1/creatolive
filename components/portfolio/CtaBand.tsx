@@ -23,7 +23,7 @@ export default function CtaBand({
       <div className="container">
         <div className="section-header">
           <h2 className="title">{title}</h2>
-          {subtitle ? <h2 className="title">{subtitle}</h2> : null}
+          {subtitle ? <p className="description">{subtitle}</p> : null}
           <div className="btn-row btn-row--center">
             {isBuiltHref(primaryCta.href) ? (
               <a className="btn btn--primary" href={primaryCta.href}>

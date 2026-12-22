@@ -8,7 +8,7 @@ export default function Focus() {
       <div className="container">
         <div className="focus__grid">
           <div className="section-header">
-            <h2 className="tagline">{focus.tagline}</h2>
+            <p className="tagline">{focus.tagline}</p>
             <h2 className="title">{focus.title}</h2>
           </div>
 

@@ -10,31 +10,31 @@
    ============================================================ */
 
 export const aboutIntro = {
-  title: "An Expert Growth and Development Studio",
+  title: "We Help Businesses Grow Digitally",
   tagline: "Who Are We?",
   paragraphs: [
-    "Creatolive is a growth studio that builds websites, apps and campaigns for businesses that want measurable results, not activity reports.",
-    "We specialise in the channels that compound — search, paid media, social and the site or app they point at — and we run them together instead of as disconnected line items.",
+    "Creatolive is a digital growth agency in Rajkot. We build websites, run Meta Ads and SEO, and develop apps for businesses that want real growth, not activity reports.",
+    "Every channel we run points the same way: more customers for your business. Search, ads and your website work together as one growth plan, not as disconnected line items.",
     "Our team is small and senior by design. The person who scopes your project is the person who works on it.",
   ],
 };
 
 /** PLACEHOLDER — replace all three with Creatolive's real figures. */
 export const aboutStats = [
-  { value: "5+", label: "Years in Business" },
-  { value: "12", label: "Team Members" },
-  { value: "150+", label: "Projects Completed" },
+  { value: "2+", label: "Years in Business" },
+  { value: "5+", label: "Team Members" },
+  { value: "100+", label: "Projects Completed" },
 ];
 
 export const aboutStory = {
   tagline: "Our Story",
-  title: "Built on Quality and Straight Answers",
+  title: "Built to Grow Businesses, Honestly",
   paragraphs: [
     // PLACEHOLDER — swap for the real founding story, year and location.
-    "Creatolive started as a small group of specialists who were tired of watching good businesses pay agency retainers for work that never moved a number.",
+    "Creatolive started as a small group of specialists who were tired of watching good businesses pay agency retainers for work that never grew their business.",
     "We kept the model deliberately simple: senior people only, clear scopes, fixed prices, and honest reporting even when the honest answer is that a channel is not working.",
     "Since then we have delivered projects across ecommerce, professional services, education and travel — from single-page builds to full brand systems and multi-channel campaigns.",
-    "That focus on quality and simplicity is still the thing every project is measured against.",
+    "That focus on real growth and straight answers is still what every project is measured against.",
   ],
   /** A real photo of the team (850 x 450) restores the two-column layout. */
   image: null as string | null,
@@ -52,8 +52,8 @@ export const aboutStory = {
 type Credential = { title: string; text: string; image?: string };
 
 export const aboutCredentials = {
-  tagline: "Why Teams Pick Us",
-  title: "Specialists, Not a Generalist Agency",
+  tagline: "Why Businesses Pick Us",
+  title: "Growth Specialists, Not a Generalist Agency",
   items: [
     {
       title: "Senior Practitioners on Every Project",
@@ -64,7 +64,7 @@ export const aboutCredentials = {
       text: "We do not subcontract client work to third-party shops. Everything ships from our own team, which is why the quality stays consistent from the first project to the fifth.",
     },
     {
-      title: "Reporting Tied to Revenue",
+      title: "Reporting Tied to Growth",
       text: "Campaigns are judged on pipeline and revenue rather than impressions and reach. If a channel is not paying for itself, you will hear it from us before you have to ask.",
     },
   ] as Credential[],
@@ -74,7 +74,7 @@ export const aboutProcess = {
   tagline: "How We Work",
   title: "How Creatolive Works",
   description:
-    "We aim to make the process transparent from the first call to launch day — clear pricing, clear stages and a named person to talk to throughout.",
+    "We keep the path transparent from the first call to your first results: clear pricing, clear stages and a named person to talk to throughout.",
   items: [
     {
       title: "Clear, Package-Based Pricing",
@@ -119,9 +119,9 @@ export const aboutTeamGrid = {
 };
 
 export const aboutClosing = {
-  title: "Let's work together. Get in touch to discuss your project today.",
+  title: "Ready to grow your business online?",
   description:
-    "Tell us what you are trying to grow and we will come back with a scope, a price and an honest view of what it will take.",
-  primaryCta: { label: "Quick Enquiry", href: "/contact" },
+    "Tell us where you want to grow and we will come back with a clear plan, a price and an honest view of what it will take.",
+  primaryCta: { label: "Get a Growth Plan", href: "/contact" },
   secondaryCta: { label: "See Our Work", href: "/portfolio" },
 };

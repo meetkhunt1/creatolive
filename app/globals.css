@@ -17,3 +17,4 @@
 @import "./styles/portfolio.css";
 @import "./styles/about.css";
 @import "./styles/footer.css";
+@import "./styles/theme.css"; /* last — the reference look, see /reference */

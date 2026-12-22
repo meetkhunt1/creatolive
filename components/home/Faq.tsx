@@ -44,7 +44,7 @@ export default function Faq({
                     aria-controls={panelId}
                     onClick={() => setOpenIndex(isOpen ? null : index)}
                   >
-                    <h5 className="faq-item__title">{item.question}</h5>
+                    <h3 className="faq-item__title">{item.question}</h3>
                     <span className="faq-item__icon">
                       <ChevronDownIcon />
                     </span>

@@ -2,80 +2,99 @@
    DESIGN TOKENS — single source of truth
    Change a value here and it propagates across the whole site.
    The site is dark-only — there is no light palette to flip to.
+
+   Palette and type follow the reference stored in
+   /reference/adacted (near-black canvas, bordered panels, one
+   blue accent, General Sans + Instrument Serif + JetBrains Mono).
    ============================================================ */
 
 :root {
   /* ---------- Surfaces ---------------------------------------
-     base = default page background
-     deep = higher-contrast band (alternating sections)
-     card = raised tile / panel
+     base  = page canvas
+     deep  = panel (rounded, bordered section on the canvas)
+     card  = raised tile inside a panel
+     card-2 = hover / pressed state of a raised tile
   ----------------------------------------------------------- */
-  --surface-base: #18181b;
-  --surface-deep: #000000;
-  --surface-card: #27272a;
-  --surface-overlay: rgba(24, 24, 27, 0.9);
+  --surface-base: #07080a;
+  --surface-deep: #0d0f13;
+  --surface-card: #13161b;
+  --surface-card-2: #191d23;
+  --surface-overlay: rgba(7, 8, 10, 0.9);
 
   /* ---------- Text ------------------------------------------ */
-  --text-primary: #ffffff;
-  --text-accent: #c1c1c1; /* taglines, buttons, quiet headings */
-  --text-muted: #5c5c62; /* meta, icon strokes, links underline */
-  --text-on-accent: #000000; /* text sitting on an accent-filled button */
+  --text-primary: #f4f4f2; /* headings, key copy */
+  --text-secondary: #c5c8cc; /* paragraphs */
+  --text-accent: #c5c8cc; /* taglines, quiet headings (legacy name) */
+  --text-muted: #a3a9af; /* meta, icon strokes, placeholders */
+  --text-on-accent: #07080a; /* text sitting on a blue fill */
 
   /* ---------- Lines ----------------------------------------- */
   --line-soft: rgba(255, 255, 255, 0.1);
-  --line-card: rgba(115, 115, 115, 0.36);
-  --line-divider: #222222;
+  --line-card: rgba(255, 255, 255, 0.18);
+  --line-strong: rgba(255, 255, 255, 0.28);
+  --line-divider: rgba(255, 255, 255, 0.1);
 
   /* ---------- Footer / low-emphasis text -------------------- */
-  --text-footer-link: rgba(255, 255, 255, 0.7);
-  --text-footer-meta: rgba(255, 255, 255, 0.65);
-  --text-footer-legal: rgba(255, 255, 255, 0.35);
+  --text-footer-link: rgba(244, 244, 242, 0.72);
+  --text-footer-meta: rgba(244, 244, 242, 0.62);
+  --text-footer-legal: rgba(244, 244, 242, 0.4);
 
   /* ---------- Accent / status colours ----------------------- */
-  --star-google: #f1be41;
-  --star-clutch: #d75947;
-  --brand: #348bff;
+  --star-google: #348bff;
+  --star-clutch: #ff6b57;
+  --brand: #348bff; /* brand blue — the one accent colour */
+  --brand-hi: #5aa2ff; /* hover */
   --brand-deep: #2d6bc0;
-  /* Same two colours as components that need them at partial opacity. */
   --brand-rgb: 52, 139, 255;
   --brand-deep-rgb: 45, 107, 192;
-  --glow: var(--brand); /* blurred ambient blob behind hero + blog */
+  --brand-08: rgba(52, 139, 255, 0.08);
+  --brand-16: rgba(52, 139, 255, 0.16);
+  --brand-40: rgba(52, 139, 255, 0.42);
+  --success: #3ddc97;
+  --glow: var(--brand); /* blurred ambient blob behind hero */
 
   /* ---------- Typography ------------------------------------ */
-  --font-primary: var(--font-dm-sans), "DM Sans", sans-serif;
-  --font-mono: var(--font-dm-mono), "DM Mono", monospace;
+  --font-primary: var(--font-general-sans), "General Sans", ui-sans-serif,
+    system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace,
+    "SF Mono", Menlo, Consolas, monospace;
 
-  --fw-light: 300;
+  /* General Sans ships 400–700 here; "light" maps to regular. */
+  --fw-light: 400;
   --fw-regular: 400;
   --fw-medium: 500;
   --fw-semibold: 600;
+  --fw-bold: 700;
 
-  /* Headings */
-  --fs-h1: 34px;
-  --lh-h1: 1.2;
-  --fs-hero: 34px;
-  --lh-hero: 42px;
-  /* Centred hero display type — much larger than --fs-hero, which the inner
-     page headers still use. Scales up at the two breakpoints below. */
-  --fs-hero-display: 38px;
-  --lh-hero-display: 1.08;
-  --fs-section-title: 24px;
-  --lh-section-title: 30px;
-  --fs-block-title: 24px;
-  --lh-block-title: 30px;
-  --fs-tagline: 18px;
-  --lh-tagline: 34px;
+  /* Headings — fluid, so no breakpoint overrides needed */
+  --fs-h1: clamp(42px, 4.1vw, 60px);
+  --lh-h1: 1.02;
+  --fs-hero: clamp(42px, 4.1vw, 60px);
+  --lh-hero: 1.02;
+  --fs-hero-display: clamp(44px, 6.6vw, 96px);
+  --lh-hero-display: 0.99;
+  --fs-section-title: clamp(32px, 3.7vw, 54px);
+  --lh-section-title: 1.04;
+  --fs-block-title: clamp(28px, 2.6vw, 38px);
+  --lh-block-title: 1.12;
+  --fs-tagline: 13px; /* mono eyebrow above titles */
+  --lh-tagline: 1.4;
+  --ls-tight: -0.032em;
+  --ls-display: -0.038em;
 
   /* Body */
-  --fs-body: 16px;
-  --lh-body: 23px;
-  --fs-body-sm: 14px;
+  --fs-body: 17px;
+  --lh-body: 1.6;
+  --fs-lead: clamp(19px, 1.5vw, 22px);
+  --fs-body-sm: 15px;
   --fs-meta: 13px;
-  --fs-pill: 11px;
+  --fs-pill: 12px;
+  --fs-label: 17px; /* buttons, nav */
 
   /* Cards */
-  --fs-card-title: 18px;
-  --lh-card-title: 28px;
+  --fs-card-title: clamp(20px, 1.6vw, 24px);
+  --lh-card-title: 1.2;
 
   /* Marquee */
   --fs-marquee: 32px;
@@ -83,7 +102,7 @@
 
   /* Footer */
   --fs-footer-heading: 15px;
-  --fs-footer-link: 13px;
+  --fs-footer-link: 14px;
   --lh-footer-link: 30px;
 
   /* ---------- Spacing --------------------------------------- */
@@ -96,13 +115,16 @@
   --space-2xl: 60px;
   --space-3xl: 80px;
 
-  --section-pad-y: 60px;
+  --section-pad-y: clamp(56px, 7.4vw, 112px);
   --gap-grid: 16px;
   --gap-col: 40px;
 
   /* ---------- Layout --------------------------------------- */
-  --container-max: 1140px;
+  --container-max: 1180px;
   --container-pad: 20px;
+  /* Side gutter between the canvas edge and a panel */
+  --panel-gut: max(12px, min(32px, 3vw));
+  --panel-gap: 16px;
   /* Height of the overlaid announcement bar + header. Every page's first
      section pads by this so its content starts below them. Larger here
      because the announcement wraps to two lines on a narrow screen. */
@@ -110,16 +132,16 @@
   --hero-media-height: 420px;
 
   /* ---------- Radii ---------------------------------------- */
-  --radius-xs: 4px;
-  --radius-sm: 5px;
-  --radius-md: 10px;
-  --radius-pill: 20px;
+  --radius-xs: 6px;
+  --radius-sm: 10px; /* buttons, inputs */
+  --radius-md: 14px; /* cards, panels */
+  --radius-pill: 999px;
   --radius-round: 100%;
 
   /* ---------- Motion --------------------------------------- */
-  --transition: 0.3s;
+  --transition: 0.2s;
   --transition-slow: 0.5s;
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   /* ---------- Elevation / effects -------------------------- */
   --blur-glow: 170px;
@@ -129,19 +151,19 @@
   --gradient-announce: linear-gradient(
     90deg,
     var(--brand) 0%,
-    var(--brand-deep) 100%
+    var(--brand-hi) 100%
   );
 
   /* Banner behind the About / Services / Portfolio page headings: the copy
-     sits on the dark left edge, the brand glow fills the empty right half. */
+     sits on the dark left edge, a soft blue glow fills the right half. */
   --gradient-intro:
     radial-gradient(
-      90% 130% at 88% 45%,
-      rgba(var(--brand-rgb), 0.55) 0%,
-      rgba(var(--brand-deep-rgb), 0.3) 42%,
+      80% 120% at 92% 40%,
+      rgba(var(--brand-rgb), 0.16) 0%,
+      rgba(var(--brand-deep-rgb), 0.06) 45%,
       rgba(var(--brand-deep-rgb), 0) 72%
     ),
-    linear-gradient(90deg, var(--surface-deep) 0%, #101827 100%);
+    linear-gradient(180deg, var(--surface-base) 0%, var(--surface-deep) 100%);
 
   /* ---------- Assets --------------------------------------- */
   --img-hero-pattern: url("/img/stdl-hero-bg-2.svg");
@@ -152,30 +174,13 @@
 /* ---------- Tablet ---------------------------------------- */
 @media (min-width: 768px) {
   :root {
-    --fs-h1: 38px;
-    --fs-hero: 38px;
-    --lh-hero: 47px;
-    --fs-hero-display: 56px;
+    --fs-body: 18px;
+    --fs-pill: 13px;
     /* The announcement fits on one line from here up. */
     --page-top-h: 102px;
-    --fs-section-title: 30px;
-    --lh-section-title: 34px;
-    --fs-block-title: 30px;
-    --lh-block-title: 34px;
-    --lh-card-title: 34px;
-    --fs-pill: 15px;
     --fs-marquee: 110px;
     --lh-marquee: 130px;
-    --section-pad-y: 80px;
     --gap-col: 80px;
     --hero-media-height: 650px;
-  }
-}
-
-/* ---------- Desktop --------------------------------------- */
-@media (min-width: 1200px) {
-  :root {
-    --fs-h1: 50px;
-    --fs-hero-display: 74px;
   }
 }

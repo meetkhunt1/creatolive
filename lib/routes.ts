@@ -7,7 +7,14 @@
  * can click through to a 404. To bring a page back online, build the route and
  * add it below — every nav list, tile and CTA picks it up automatically.
  */
-export const BUILT_ROUTES = ["/", "/about", "/services", "/portfolio", "/contact"] as const;
+export const BUILT_ROUTES = [
+  "/",
+  "/about",
+  "/services",
+  "/portfolio",
+  "/contact",
+  "/digital-marketing-agency-rajkot",
+] as const;
 
 /**
  * Routes whose children are built too, because a single dynamic route renders

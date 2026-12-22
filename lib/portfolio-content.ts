@@ -48,7 +48,7 @@ export type Project = {
 export const portfolioIntro = {
   title: "Our Work",
   description:
-    "Whether it's a small brand site or a sophisticated ecommerce build, we are passionate about every aspect of what we do.",
+    "Websites and campaigns we have built to help businesses grow online, from focused brand sites to full ecommerce builds.",
 };
 
 /** Filter option lists. Labels must match the tags used on projects. */
@@ -83,9 +83,9 @@ export const inlineCta = {
 };
 
 export const closingCta = {
-  title: "Let's work together.",
-  subtitle: "Get in touch to discuss your project today.",
-  primaryCta: { label: "Quick Enquiry", href: "/contact" },
+  title: "Ready to grow your business online?",
+  subtitle: "Get in touch for a free digital growth plan.",
+  primaryCta: { label: "Get a Growth Plan", href: "/contact" },
   secondaryCta: { label: "Get In Touch", href: "/contact" },
 };
 

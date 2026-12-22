@@ -10,12 +10,15 @@ import {
   servicesOverview,
   servicesProcess,
 } from "@/lib/services-content";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, faqJsonLd, pageMetadata, servicesJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Services | Creatolive",
+export const metadata: Metadata = pageMetadata({
+  title: "Digital Growth Services: Websites, Meta Ads & SEO",
   description:
-    "Web development, mobile apps, SEO, paid media, social and brand identity — the services Creatolive runs for growing businesses.",
-};
+    "Websites, Meta Ads, SEO and mobile apps that help businesses grow digitally, planned and run by Creatolive as one growth plan.",
+  path: "/services",
+});
 
 export default function ServicesPage() {
   // Per-service detail pages are not built yet, so tiles carry no href and
@@ -30,6 +33,9 @@ export default function ServicesPage() {
 
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Services", path: "/services" }])} />
+      <JsonLd data={servicesJsonLd()} />
+      <JsonLd data={faqJsonLd()} />
       <section className="page-intro">
         <div className="container">
           <div className="page-intro__grid">

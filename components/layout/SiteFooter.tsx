@@ -38,7 +38,11 @@ export default function SiteFooter() {
                 {brand.email}
               </a>
               {brand.address ? (
-                <address className="footer-address">{brand.address}</address>
+                <address className="footer-address">
+                  <a href={brand.mapsUrl} target="_blank" rel="noopener">
+                    {brand.address}
+                  </a>
+                </address>
               ) : null}
 
               {footer.badges.length > 0 ? (

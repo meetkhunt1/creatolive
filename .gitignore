@@ -4,3 +4,23 @@ out
 next-env.d.ts
 *.tsbuildinfo
 .env*.local
+
+# Temporary stand-in video copied from the design reference (adacted.com).
+# Not ours to publish, and the full film is 53 MB. Replace with our own film.
+public/video/placeholder/
+
+# Temporary stand-in client logos copied from the design reference.
+# These are adacted.com's clients, not ours: never publish them.
+public/img/placeholder-clients/
+
+# Temporary stand-in hero tiles copied from the design reference (adacted.com
+# client ads). Never publish; replace with our own work thumbnails.
+public/img/placeholder-hero/
+
+# Local-only: internal business document, and the design reference site's
+# own page + stylesheet (kept for reference, not ours to publish).
+Creatolive - Company Profile.pdf
+sourcecode.html
+reference/adacted/
+# Old-site logo copies, replaced by public/img/logos (unused).
+public/img/clients/

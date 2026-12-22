@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CtaBand from "@/components/portfolio/CtaBand";
 import { getProject, projects } from "@/lib/portfolio-content";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, pageMetadata, projectJsonLd } from "@/lib/seo";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -13,11 +15,18 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
-  if (!project) return { title: "Project not found | Creatolive" };
+  if (!project) return { title: "Project not found", robots: { index: false } };
 
-  return {
-    title: `${project.title} | Creatolive`,
+  const meta = pageMetadata({
+    title: `${project.title} — ${project.services[0]} Case Study`,
     description: project.summary,
+    path: `/project/${project.slug}`,
+  });
+  const image = project.heroImage ?? project.thumb;
+  return {
+    ...meta,
+    openGraph: { ...meta.openGraph, type: "article", images: [{ url: image, alt: project.title }] },
+    twitter: { ...meta.twitter, images: [image] },
   };
 }
 
@@ -30,14 +39,21 @@ export default async function ProjectPage({ params }: Params) {
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Portfolio", path: "/portfolio" },
+          { name: project.title, path: `/project/${project.slug}` },
+        ])}
+      />
+      <JsonLd data={projectJsonLd(project)} />
       {/* ---------- Banner ---------- */}
       <section className="project-banner">
         <div className="container">
           <div className="project-banner__inner">
             <div className="project-banner__header">
-              <h4 className="project-banner__eyebrow">
+              <p className="project-banner__eyebrow">
                 {project.services[0]}
-              </h4>
+              </p>
               <h1 className="project-banner__title">{project.title}</h1>
             </div>
 
@@ -71,7 +87,7 @@ export default async function ProjectPage({ params }: Params) {
             <div className="project-slab__grid">
               <div>
                 {overview.eyebrow ? (
-                  <h4 className="project-slab__eyebrow">{overview.eyebrow}</h4>
+                  <p className="project-slab__eyebrow">{overview.eyebrow}</p>
                 ) : null}
                 <h2 className="project-slab__title">{overview.title}</h2>
               </div>
@@ -110,7 +126,7 @@ export default async function ProjectPage({ params }: Params) {
                 ) : null}
 
                 <div className="tag-links">
-                  <h4 className="tag-links__heading">What we did</h4>
+                  <p className="tag-links__heading">What we did</p>
                   <div className="tag-links__list">
                     {/* Service pages are not built yet, so these read as tags. */}
                     {project.services.map((service) => (
@@ -122,7 +138,7 @@ export default async function ProjectPage({ params }: Params) {
 
               <div>
                 {detail.eyebrow ? (
-                  <h4 className="project-slab__eyebrow">{detail.eyebrow}</h4>
+                  <p className="project-slab__eyebrow">{detail.eyebrow}</p>
                 ) : null}
                 <h2 className="project-slab__title">{detail.title}</h2>
 

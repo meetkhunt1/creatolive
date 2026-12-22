@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   budgetOptions,
   formLabels,
   helpOptions,
 } from "@/lib/contact-content";
+import { packages } from "@/lib/home-content";
 import {
   EmailFieldIcon,
   MessageFieldIcon,
@@ -33,6 +34,35 @@ export default function ContactForm({ submitTo }: { submitTo?: string }) {
   );
 
   const showOther = help.includes("Other");
+  const messageRef = useRef<HTMLTextAreaElement>(null);
+
+  // Arriving from the home-page package picker (/contact?quote=website:5,smm:12):
+  // tick the matching services and start the message with the selection.
+  useEffect(() => {
+    const quote = new URLSearchParams(window.location.search).get("quote");
+    if (!quote) return;
+    const picked = quote
+      .split(",")
+      .map((part) => {
+        const [id, raw] = part.split(":");
+        const pkg = packages.items.find((p) => p.id === id);
+        const value = Number(raw);
+        return pkg && value > 0 ? { pkg, value } : null;
+      })
+      .filter((x): x is NonNullable<typeof x> => x !== null);
+    if (picked.length === 0) return;
+
+    setHelp((current) => [
+      ...new Set([...current, ...picked.map(({ pkg }) => pkg.service)]),
+    ]);
+    if (messageRef.current && !messageRef.current.value) {
+      const lines = picked.map(
+        ({ pkg, value }) =>
+          `- ${pkg.service}: ${value} ${(value === 1 ? pkg.unitOne : pkg.unit).toLowerCase()}`,
+      );
+      messageRef.current.value = `Quote request:\n${lines.join("\n")}\n\nAbout my brand: `;
+    }
+  }, []);
 
   const toggleHelp = (value: string) =>
     setHelp((current) =>
@@ -221,6 +251,7 @@ export default function ContactForm({ submitTo }: { submitTo?: string }) {
               <MessageFieldIcon />
             </span>
             <textarea
+              ref={messageRef}
               name="message"
               rows={10}
               placeholder="Message"

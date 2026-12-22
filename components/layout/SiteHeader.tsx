@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   brand,
   mobileNav,
@@ -53,7 +54,7 @@ function ServicesMenu() {
       <div className="megamenu__wrap">
         <div className="grid-1-2">
           <div className="section-header">
-            <h4 className="tagline">{servicesMegaMenu.title}</h4>
+            <p className="tagline">{servicesMegaMenu.title}</p>
             <p className="description">{servicesMegaMenu.description}</p>
           </div>
 
@@ -138,6 +139,14 @@ function ResourcesMenu() {
 
 export default function SiteHeader() {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const pathname = usePathname();
+  // "/portfolio" stays current on a case study under /project too.
+  const isCurrent = (href: string) =>
+    href === "/"
+      ? pathname === "/"
+      : pathname === href ||
+        pathname.startsWith(`${href}/`) ||
+        (href === "/portfolio" && pathname.startsWith("/project/"));
 
   // Lock body scroll while the drawer is open.
   useEffect(() => {
@@ -169,7 +178,10 @@ export default function SiteHeader() {
                 <ul className="nav-list">
                   {navItems.map((item) => (
                     <li key={item.label}>
-                      <Link href={item.href}>
+                      <Link
+                        href={item.href}
+                        aria-current={isCurrent(item.href) ? "page" : undefined}
+                      >
                         <span>{item.label}</span>
                         {hasMenu(item.megaMenu) ? (
                           <span className="nav-icon">
@@ -191,7 +203,7 @@ export default function SiteHeader() {
 
             <div className="site-header__cta">
               <a className="btn--chip" href="/contact">
-                Book A Free Consult
+                Book a Free Call
               </a>
               <button
                 type="button"
@@ -232,7 +244,11 @@ export default function SiteHeader() {
             <ul className="drawer__nav">
               {drawerItems.map((item) => (
                 <li key={item.label}>
-                  <Link href={item.href} onClick={() => setDrawerOpen(false)}>
+                  <Link
+                    href={item.href}
+                    aria-current={isCurrent(item.href) ? "page" : undefined}
+                    onClick={() => setDrawerOpen(false)}
+                  >
                     {item.label}
                   </Link>
                 </li>
@@ -242,7 +258,8 @@ export default function SiteHeader() {
 
           <div className="drawer__buttons">
             <a className="btn--chip btn--block" href="/contact">
-              Book A Free Consult
+              <span className="btn-dot" aria-hidden="true" />
+              Book a Free Call
             </a>
             <a className="btn btn--outline" href="/contact">
               Request a Quote
