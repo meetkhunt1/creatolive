@@ -5,7 +5,9 @@ import LandingScripts from "./LandingScripts";
 import "./landing.css";
 
 export const metadata: Metadata = {
-  title: "Daily Leads With Meta Ads | MetaHeads",
+  // `absolute` skips the site-wide "%s | Creatolive" title template: this
+  // landing page carries its own brand.
+  title: { absolute: "Daily Leads With Meta Ads | MetaHeads" },
   description:
     "MetaHeads runs Meta (Facebook & Instagram) ads that deliver fresh, paid leads every day for stock brokers, insurance and financial advisors, real estate builders, clinics, hospitals, restaurants, cafes and lead-driven businesses.",
 };
