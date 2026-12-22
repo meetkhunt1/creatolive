@@ -1,9 +1,5 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import localFont from "next/font/local";
-import TopBar from "@/components/layout/TopBar";
-import SiteHeader from "@/components/layout/SiteHeader";
-import SiteFooter from "@/components/layout/SiteFooter";
-import ScrollTop from "@/components/layout/ScrollTop";
 import MetaPixel from "@/components/layout/MetaPixel";
 import JsonLd from "@/components/JsonLd";
 import {
@@ -13,7 +9,7 @@ import {
   SITE_URL,
   organizationJsonLd,
 } from "@/lib/seo";
-import "./globals.css";
+import "./fonts.css";
 
 // Self-hosted from app/fonts — no request leaves the site for a font file.
 // General Sans (Fontshare, ITF Free Font License) carries body and headings,
@@ -45,12 +41,6 @@ const jetbrainsMono = localFont({
   preload: false,
   fallback: ["ui-monospace", "SF Mono", "Menlo", "Consolas", "monospace"],
 });
-
-/** Browser chrome (mobile address bar) matches the page background. */
-export const viewport: Viewport = {
-  themeColor: "#07080a",
-  colorScheme: "dark",
-};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -114,6 +104,13 @@ export const metadata: Metadata = {
   },
 };
 
+/**
+ * Root layout: only what every page shares, the <html> shell, fonts, site
+ * metadata, the Organization JSON-LD and the Meta Pixel. The site chrome
+ * (header, footer, global styles, dark viewport) lives in
+ * app/(site)/layout.tsx; standalone ad landing pages live in app/(landing)/
+ * and bring their own styles, so the two never mix.
+ */
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -124,18 +121,7 @@ export default function RootLayout({
       className={`${generalSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
     >
       <body>
-        <a className="skip-link" href="#main">
-          Skip to content
-        </a>
-        {/* Lifted out of the flow so the page background runs behind it —
-            see `.page-top` in app/styles/header.css. */}
-        <div className="page-top">
-          <TopBar />
-          <SiteHeader />
-        </div>
-        <main id="main">{children}</main>
-        <SiteFooter />
-        <ScrollTop />
+        {children}
         <MetaPixel />
         <JsonLd data={organizationJsonLd()} />
       </body>
