@@ -13,9 +13,8 @@ export const aboutIntro = {
   title: "We Help Businesses Grow Digitally",
   tagline: "Who Are We?",
   paragraphs: [
-    "Creatolive is a digital growth agency in Rajkot. We build websites, run Meta Ads and SEO, and develop apps for businesses that want real growth, not activity reports.",
-    "Every channel we run points the same way: more customers for your business. Search, ads and your website work together as one growth plan, not as disconnected line items.",
-    "Our team is small and senior by design. The person who scopes your project is the person who works on it.",
+    "Creatolive is a digital growth agency in Rajkot. We build websites, run Meta Ads and SEO, and ship apps that drive real revenue not activity reports.",
+    "Small and senior by design: the person who scopes your project is the person who builds it.",
   ],
 };
 

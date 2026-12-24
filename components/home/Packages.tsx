@@ -1,23 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { packages, type QuotePackage } from "@/lib/home-content";
 
-/** Most tiles a fan shows, however high the quantity goes. */
-const FAN_MAX = 24;
-/** Squares drawn in the order bar, one per unit, capped. */
-const SQUARES_MAX = 120;
-/** Thumbnails in the background wall (the list repeats to fill it). */
 const WALL_TILES = 180;
-
-/** Outermost tile angle for a fan of n tiles — reference: 8→12°, 16→15°, 40→21°. */
-function spread(n: number) {
-  if (n <= 1) return 0;
-  if (n <= 8) return (12 * (n - 1)) / 7;
-  if (n <= 16) return 12 + (3 * (n - 8)) / 8;
-  return Math.min(21, 15 + (6 * (n - 16)) / 24);
-}
 
 /** `website:5,smm:12` — what /contact reads to pre-fill the form. */
 export function quoteParam(values: Record<string, number>) {
@@ -27,180 +14,225 @@ export function quoteParam(values: Record<string, number>) {
     .join(",");
 }
 
-/**
- * "Our Packages" — instant-quote block ported from the reference. Steppers
- * size each package, the order bar totals the selection, and the CTA carries
- * it to the contact form.
- */
 export default function Packages() {
   const [values, setValues] = useState<Record<string, number>>(() =>
     Object.fromEntries(packages.items.map((p) => [p.id, p.value])),
   );
-  const [popped, setPopped] = useState<string | null>(null);
 
-  const set = (pkg: QuotePackage, delta: number) => {
+  const smmPkg = packages.items.find((p) => p.id === "smm") ?? packages.items[0];
+  const webPkg = packages.items.find((p) => p.id === "website") ?? packages.items[1];
+
+  const step = (pkg: QuotePackage, delta: number) => {
     setValues((current) => ({
       ...current,
       [pkg.id]: Math.max(0, Math.min(pkg.max, current[pkg.id] + delta * pkg.step)),
     }));
-    setPopped(null);
-    requestAnimationFrame(() => setPopped(pkg.id));
   };
 
-  const selected = packages.items.filter((p) => values[p.id] > 0);
-  const units = selected.reduce((sum, p) => sum + values[p.id], 0);
+  const webVal = values[webPkg.id] ?? 0;
+  const smmVal = values[smmPkg.id] ?? 0;
+  const totalUnits = webVal + smmVal;
+  const maxUnits = webPkg.max + smmPkg.max;
+  const progressPct = maxUnits > 0 ? Math.min(100, Math.round((totalUnits / maxUnits) * 100)) : 0;
+
+  const activeItems = packages.items.filter((p) => (values[p.id] ?? 0) > 0);
   const param = quoteParam(values);
   const href = param ? `/contact?quote=${encodeURIComponent(param)}` : "/contact";
 
+  const systemMode =
+    webVal > 0 && smmVal > 0
+      ? "FULL STACK"
+      : webVal > 0
+        ? "WEBSITE ONLY"
+        : smmVal > 0
+          ? "META ADS ONLY"
+          : "SELECT SCOPE";
+
+  // Scale orbital intensity smoothly with selected scope (0 to 1)
+  const intensity = Math.min(1, totalUnits / 16);
+
   return (
-    <section className={`packages${selected.length ? " has-order" : ""}`} id="packages" aria-labelledby="packages-title">
+    <section
+      className="packages kinetic-scope"
+      id="packages"
+      aria-labelledby="packages-title"
+      style={{ "--ks-intensity": intensity } as React.CSSProperties}
+    >
       <div className="packages__wall" aria-hidden="true">
-        {/* Repeated so the wall covers the whole section at any width. */}
         {Array.from({ length: WALL_TILES }, (_, i) => (
           <img key={i} src={packages.wall[i % packages.wall.length]} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />
         ))}
       </div>
 
-      <div className="packages__head">
-        <h2 id="packages-title">
-          <span>{packages.title}</span> <span className="packages__accent">{packages.titleAccent}</span>
-        </h2>
-        <p>{packages.intro}</p>
+      <div className="ks__orbit" aria-hidden="true">
+        <div className="ks__ring ks__ring--1" />
+        <div className="ks__ring ks__ring--2" />
+        <div className="ks__ring ks__ring--3" />
+        <div className="ks__core" />
       </div>
 
-      <div className="packages__grid">
-        {packages.items.map((pkg, i) => (
-          <PackageCard
-            key={pkg.id}
-            pkg={pkg}
-            index={i}
-            value={values[pkg.id]}
-            onStep={(d) => set(pkg, d)}
-            pop={popped === pkg.id}
-          />
-        ))}
-      </div>
-
-      <p className="packages__assure">
-        <span className="packages__shield" aria-hidden="true" />
-        {packages.assurance}
-      </p>
-
-      <div className="order" aria-live="polite">
-        <span className="order__label">Your quote</span>
-        {packages.items.map((pkg) => (
-          <span className="order__item" key={pkg.id}>
-            <b>{values[pkg.id]}</b> {(values[pkg.id] === 1 ? pkg.unitOne : pkg.unit).toLowerCase()}
+      <div className="ks__inner">
+        <div className="ks__top">
+          <span className="ks__eyebrow" id="packages-title">
+            {packages.title} — {packages.titleAccent}
           </span>
-        ))}
-        <span className="order__squares" aria-hidden="true">
-          {Array.from({ length: Math.min(units, SQUARES_MAX) }, (_, i) => (
-            <i key={i} />
-          ))}
-        </span>
-        <Link className="btn order__btn" href={href}>
-          {packages.cta}
-        </Link>
-      </div>
+          <span className="ks__telemetry" aria-live="polite">
+            <i className="ks__dot" aria-hidden="true" />
+            SYSTEM: {systemMode} // {String(totalUnits).padStart(2, "0")} UNITS
+          </span>
+        </div>
 
-      <p className="packages__note">
-        {packages.note}{" "}
-        <Link className="btn--link" href={packages.noteLink.href}>
-          {packages.noteLink.label}
-        </Link>
-      </p>
+        <div className="ks__statement">
+          <p className="ks__sentence">
+            Build me a{" "}
+            <span className={`ks__token${webVal > 0 ? " is-on" : ""}`}>
+              <button
+                type="button"
+                onClick={() => step(webPkg, -1)}
+                disabled={webVal <= 0}
+                aria-label="Decrease website pages"
+              >
+                &minus;
+              </button>
+              <output aria-live="polite">
+                <b>{webVal}</b> {webVal === 1 ? "page" : "pages"}
+              </output>
+              <button
+                type="button"
+                onClick={() => step(webPkg, 1)}
+                disabled={webVal >= webPkg.max}
+                aria-label="Increase website pages"
+              >
+                +
+              </button>
+            </span>{" "}
+            <em>website</em> and run{" "}
+            <span className={`ks__token${smmVal > 0 ? " is-on" : ""}`}>
+              <button
+                type="button"
+                onClick={() => step(smmPkg, -1)}
+                disabled={smmVal <= 0}
+                aria-label="Decrease Meta Ads months"
+              >
+                &minus;
+              </button>
+              <output aria-live="polite">
+                <b>{smmVal}</b> {smmVal === 1 ? "month" : "months"}
+              </output>
+              <button
+                type="button"
+                onClick={() => step(smmPkg, 1)}
+                disabled={smmVal >= smmPkg.max}
+                aria-label="Increase Meta Ads months"
+              >
+                +
+              </button>
+            </span>{" "}
+            of <em>Meta Ads</em>.
+          </p>
+        </div>
+
+        {activeItems.length > 0 ? (
+          <div className="ks__points">
+            <span className="ks__point-head">INCLUDED IN YOUR GROWTH SCOPE</span>
+            <ul className="ks__point-list">
+              {activeItems.flatMap((pkg) =>
+                pkg.includes.map((line) => (
+                  <li key={`${pkg.id}-${line}`}>
+                    <span className="ks__check" aria-hidden="true" />
+                    <span>{line}</span>
+                  </li>
+                )),
+              )}
+            </ul>
+          </div>
+        ) : null}
+
+        {activeItems.length > 0 ? (
+          <div className="ks__pulse" aria-live="polite">
+            <div className="ks__progress-head">
+              <span>SCOPE PROGRESS</span>
+              <span>
+                {progressPct}% &middot; {maxUnits - totalUnits} LEFT
+              </span>
+            </div>
+            <div className="ks__work-strip" aria-hidden="true">
+              <div className="ks__progress-rail">
+                <div
+                  className="ks__progress-fill"
+                  style={{ width: `${progressPct}%` }}
+                />
+              </div>
+              {Array.from({ length: webVal }, (_, i) => (
+                <div className="ks__work-thumb ks__work-thumb--web" key={`w-${i}`}>
+                  <img
+                    src={webPkg.fan[i % webPkg.fan.length]}
+                    alt=""
+                    loading="lazy"
+                    onError={(e) => e.currentTarget.parentElement?.remove()}
+                  />
+                </div>
+              ))}
+              {Array.from({ length: Math.min(12, smmVal) }, (_, i) => (
+                <div className="ks__work-thumb ks__work-thumb--ads" key={`a-${i}`}>
+                  <img
+                    src={smmPkg.fan[i % smmPkg.fan.length]}
+                    alt=""
+                    loading="lazy"
+                    onError={(e) => e.currentTarget.parentElement?.remove()}
+                  />
+                </div>
+              ))}
+            </div>
+            <div className="ks__milestones">
+              <div className="ks__node is-active">
+                <span className="ks__node-dot" />
+                <span className="ks__node-time">DAY 01</span>
+                <span className="ks__node-label">Strategy &amp; Setup</span>
+              </div>
+
+              {webVal > 0 ? (
+                <div className="ks__node is-active">
+                  <span className="ks__node-dot" />
+                  <span className="ks__node-time">
+                    {webVal <= 3 ? "DAY 07" : webVal <= 8 ? "DAY 14" : "DAY 21"}
+                  </span>
+                  <span className="ks__node-label">
+                    {webVal}-Page Site Live
+                  </span>
+                </div>
+              ) : null}
+
+              {smmVal > 0 ? (
+                <div className="ks__node is-active">
+                  <span className="ks__node-dot" />
+                  <span className="ks__node-time">
+                    MO 01&ndash;{String(smmVal).padStart(2, "0")}
+                  </span>
+                  <span className="ks__node-label">
+                    {smmVal}x Ad Creative Cycles
+                  </span>
+                </div>
+              ) : null}
+            </div>
+          </div>
+        ) : (
+          <p className="ks__empty">Adjust pages or months above to configure your growth scope.</p>
+        )}
+
+        <div className="ks__actions">
+          <Link className="btn btn--primary btn--hero" href={href}>
+            {packages.cta}
+          </Link>
+        </div>
+
+        <p className="packages__note">
+          {packages.note}{" "}
+          <Link className="btn--link" href={packages.noteLink.href}>
+            {packages.noteLink.label}
+          </Link>
+        </p>
+      </div>
     </section>
-  );
-}
-
-function PackageCard({
-  pkg,
-  index,
-  value,
-  onStep,
-  pop,
-}: {
-  pkg: QuotePackage;
-  index: number;
-  value: number;
-  onStep: (delta: number) => void;
-  pop: boolean;
-}) {
-  const fan = useMemo(() => {
-    // One tile per unit (5 pages → 5 tiles), capped so big orders stay legible.
-    const count = Math.max(1, Math.min(FAN_MAX, value * (pkg.fanPerUnit ?? 1)));
-    const max = spread(count);
-    const k = 1 - Math.cos((max * Math.PI) / 180);
-    return {
-      k,
-      tiles: Array.from({ length: count }, (_, i) => ({
-        src: pkg.fan[i % pkg.fan.length],
-        angle: count === 1 ? 0 : -max + (2 * max * i) / (count - 1),
-        z: 100 - Math.abs(i - (count - 1) / 2) * 2,
-      })),
-    };
-  }, [value, pkg.fan, pkg.fanPerUnit]);
-
-  const titleId = `pkg-${pkg.id}`;
-  const quoteHref = value > 0 ? `/contact?quote=${encodeURIComponent(`${pkg.id}:${value}`)}` : "/contact";
-
-  return (
-    <article
-      className={[
-        "pkg",
-        pkg.recommended ? "pkg--x" : "",
-        value > 0 ? "is-on" : "",
-        pop ? "is-pop" : "",
-      ]
-        .filter(Boolean)
-        .join(" ")}
-      aria-labelledby={titleId}
-    >
-      <div className="pkg__a">
-        <div className="pkg__fan" style={{ "--k": fan.k } as React.CSSProperties} role="img" aria-label={`${value} ${pkg.unit.toLowerCase()}`}>
-          {fan.tiles.map((t, i) => (
-            <i key={i} style={{ "--a": `${t.angle}deg`, zIndex: Math.round(t.z) } as React.CSSProperties}>
-              <img src={t.src} alt="" loading="lazy" onError={(e) => e.currentTarget.parentElement?.remove()} />
-            </i>
-          ))}
-        </div>
-
-        <div className="qty" role="group" aria-label={`${pkg.title} amount`}>
-          <button type="button" onClick={() => onStep(-1)} disabled={value === 0} aria-label={`${pkg.step} fewer ${pkg.unit.toLowerCase()}`}>
-            &minus;
-          </button>
-          <output aria-live="polite">{value}</output>
-          <button type="button" onClick={() => onStep(1)} disabled={value >= pkg.max} aria-label={`${pkg.step} more ${pkg.unit.toLowerCase()}`}>
-            +
-          </button>
-        </div>
-
-        <h3 id={titleId}>
-          <span className="pkg__n">{index + 1}.</span> {pkg.title}
-          {pkg.recommended ? <span className="pkg__rec">Recommended</span> : null}
-        </h3>
-
-        <p className="pkg__vol">
-          <b>{value}</b> {value === 1 ? pkg.unitOne : pkg.unit}
-        </p>
-      </div>
-
-      <div className="pkg__b">
-        <p className="pkg__for">
-          <span>For:</span> {pkg.forText}
-        </p>
-        <ul className="pkg__chk">
-          {pkg.includes.map((line) => (
-            <li key={line}>
-              <span className="pkg__ck" aria-hidden="true" />
-              <span>{line}</span>
-            </li>
-          ))}
-        </ul>
-        <Link className={`btn pkg__btn${pkg.recommended ? "" : " btn--outline"}`} href={quoteHref}>
-          Get a Quote
-        </Link>
-      </div>
-    </article>
   );
 }

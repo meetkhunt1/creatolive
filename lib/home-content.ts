@@ -363,7 +363,7 @@ export const packages = {
       title: "Website: Launch-Ready Build",
       value: 5,
       step: 1,
-      max: 40,
+      max: 20,
       unit: "Pages",
       unitOne: "Page",
       forText:

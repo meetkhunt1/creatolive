@@ -8,6 +8,7 @@ type Props = {
   subtitle?: string;
   primaryCta?: Cta;
   secondaryCta?: Cta;
+  className?: string;
 };
 
 /** Closing "let's work together" band used across the inner pages.
@@ -17,9 +18,10 @@ export default function CtaBand({
   subtitle = closingCta.subtitle,
   primaryCta = closingCta.primaryCta,
   secondaryCta = closingCta.secondaryCta,
+  className,
 }: Props) {
   return (
-    <section className="cta-band">
+    <section className={`cta-band${className ? ` ${className}` : ""}`}>
       <div className="container">
         <div className="section-header">
           <h2 className="title">{title}</h2>
