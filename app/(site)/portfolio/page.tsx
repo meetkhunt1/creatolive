@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import ProjectArchive from "@/components/portfolio/ProjectArchive";
 import CtaBand from "@/components/portfolio/CtaBand";
 import { portfolioIntro, projects } from "@/lib/portfolio-content";
@@ -30,20 +31,32 @@ export default function PortfolioPage() {
           })),
         }}
       />
-      <section className="page-intro">
+      <section className="pf-hero section--full" aria-labelledby="pf-hero-title">
         <div className="container">
-          <div className="page-intro__grid">
+          <div className="pf-hero__grid">
             <div>
-              <h1 className="title page-intro__title">{portfolioIntro.title}</h1>
-              <p>{portfolioIntro.description}</p>
+              <p className="tagline">Our Work</p>
+              <h1 className="pf-hero__title" id="pf-hero-title">
+                Selected <em>Work</em> &amp; Case Studies
+              </h1>
             </div>
-            <div />
+            <div className="pf-hero__aside">
+              <p className="pf-hero__desc">{portfolioIntro.description}</p>
+              <div className="pf-hero__actions">
+                <Link className="btn btn--primary btn--hero" href="/contact">
+                  Start a Project
+                </Link>
+                <span className="pf-hero__count">
+                  {String(projects.length).padStart(2, "0")} PROJECTS
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       <ProjectArchive />
-      <CtaBand />
+      <CtaBand className="section--full about-cta" />
     </>
   );
 }

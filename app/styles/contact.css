@@ -286,3 +286,115 @@
 .contact-section + .faq {
   padding-top: 200px;
 }
+
+
+/* ---------- Redesigned Contact Page (Full-Bleed Native Tokens) ---------- */
+.ct-hero {
+  position: relative;
+  padding: clamp(92px, 10vw, 140px) 0 clamp(64px, 8vw, 104px);
+  background:
+    radial-gradient(45% 55% at 15% 25%, rgba(var(--brand-rgb), 0.12) 0%, transparent 70%),
+    var(--surface-base);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.ct-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(36px, 5vw, 72px);
+  align-items: start;
+}
+
+.ct-intro {
+  position: sticky;
+  top: 112px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.ct-title {
+  margin: 0;
+  font-family: var(--font-primary);
+  font-size: var(--fs-hero-display);
+  line-height: 1.02;
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.ct-title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: var(--fw-regular);
+  color: var(--brand);
+}
+
+.ct-desc {
+  margin: 0;
+  max-width: 460px;
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.ct-channels {
+  margin: var(--space-lg) 0 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ct-channel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.ct-channel:last-child {
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.ct-channel dt {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+
+.ct-channel dd {
+  margin: 0;
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.ct-channel a {
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.ct-channel a:hover {
+  color: var(--brand-hi);
+}
+
+.ct-form-wrap {
+  padding: clamp(24px, 3.5vw, 40px);
+  background: var(--surface-card);
+  border: 1px solid var(--line-card);
+  border-radius: var(--radius-md);
+}
+
+@media (max-width: 960px) {
+  .ct-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ct-intro {
+    position: static;
+  }
+}

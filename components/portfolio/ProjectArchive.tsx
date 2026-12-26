@@ -2,213 +2,147 @@
 
 import { Fragment, useMemo, useState } from "react";
 import Link from "next/link";
-import {
-  industryFilters,
-  inlineCta,
-  projects,
-  serviceFilters,
-} from "@/lib/portfolio-content";
+import { inlineCta, projects, serviceFilters } from "@/lib/portfolio-content";
 
-type Group = "industry" | "service";
+type ViewMode = "grid" | "list";
 
-/** Multi-select dropdown of filter options. */
-function FilterDropdown({
-  label,
-  options,
-  selected,
-  isOpen,
-  onToggleOpen,
-  onSelect,
-}: {
-  label: string;
-  options: string[];
-  selected: string[];
-  isOpen: boolean;
-  onToggleOpen: () => void;
-  onSelect: (value: string) => void;
-}) {
-  const available = options.filter((option) => !selected.includes(option));
-
+function InlineCtaStrip() {
   return (
-    <div className="filter-dropdown">
-      <button
-        type="button"
-        className={`filter-button${isOpen ? " is-open" : ""}`}
-        aria-expanded={isOpen}
-        onClick={onToggleOpen}
-      >
-        <span className="filter-button__text">{label}</span>
-      </button>
-
-      {isOpen ? (
-        <ul className="filter-options">
-          <li onClick={() => onSelect("all")}>
-            <span>All</span>
-            <span aria-hidden="true">+</span>
-          </li>
-          {available.map((option) => (
-            <li key={option} onClick={() => onSelect(option)}>
-              <span>{option}</span>
-              <span aria-hidden="true">+</span>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-    </div>
-  );
-}
-
-function InlineCtaTile() {
-  return (
-    <article className="inline-cta">
-      <div className="inline-cta__inner">
-        <div>
-          <h2 className="inline-cta__title">{inlineCta.title}</h2>
-          <p>{inlineCta.text}</p>
-        </div>
-        <div className="inline-cta__actions">
-          <Link className="btn btn--secondary" href={inlineCta.ctaHref}>
-            {inlineCta.ctaLabel}
-          </Link>
-        </div>
+    <aside className="pf-inline-cta">
+      <div>
+        <h2 className="pf-inline-cta__title">{inlineCta.title}</h2>
+        <p className="pf-inline-cta__text">{inlineCta.text}</p>
       </div>
-    </article>
+      <Link className="btn btn--primary btn--hero" href={inlineCta.ctaHref}>
+        {inlineCta.ctaLabel}
+      </Link>
+    </aside>
   );
 }
 
 export default function ProjectArchive() {
-  const [openGroup, setOpenGroup] = useState<Group | null>(null);
-  const [industries, setIndustries] = useState<string[]>([]);
-  const [services, setServices] = useState<string[]>([]);
+  const [activeService, setActiveService] = useState<string>("All");
+  const [view, setView] = useState<ViewMode>("grid");
 
-  const pick = (group: Group, value: string) => {
-    const setter = group === "industry" ? setIndustries : setServices;
-    if (value === "all") {
-      setter([]);
-    } else {
-      setter((current) =>
-        current.includes(value) ? current : [...current, value],
-      );
-    }
-    setOpenGroup(null);
-  };
-
-  const drop = (group: Group, value: string) => {
-    const setter = group === "industry" ? setIndustries : setServices;
-    setter((current) => current.filter((v) => v !== value));
-  };
+  const filterOptions = useMemo(() => ["All", ...serviceFilters], []);
 
   const visible = useMemo(
     () =>
-      projects.filter((project) => {
-        const industryOk =
-          industries.length === 0 ||
-          industries.some((tag) => project.industries.includes(tag));
-        const serviceOk =
-          services.length === 0 ||
-          services.some((tag) => project.services.includes(tag));
-        return industryOk && serviceOk;
-      }),
-    [industries, services],
+      activeService === "All"
+        ? projects
+        : projects.filter((project) => project.services.includes(activeService)),
+    [activeService],
   );
 
-  const chips = [
-    ...industries.map((value) => ({ group: "industry" as Group, value })),
-    ...services.map((value) => ({ group: "service" as Group, value })),
-  ];
-
   return (
-    <section className="project-archive">
+    <section className="pf-archive section--full" aria-label="Project archive">
       <div className="container">
-        <div className="filter-bar">
-          <FilterDropdown
-            label="Industry"
-            options={industryFilters}
-            selected={industries}
-            isOpen={openGroup === "industry"}
-            onToggleOpen={() =>
-              setOpenGroup(openGroup === "industry" ? null : "industry")
-            }
-            onSelect={(value) => pick("industry", value)}
-          />
-
-          <div className="filter-separator">/</div>
-
-          <FilterDropdown
-            label="Services"
-            options={serviceFilters}
-            selected={services}
-            isOpen={openGroup === "service"}
-            onToggleOpen={() =>
-              setOpenGroup(openGroup === "service" ? null : "service")
-            }
-            onSelect={(value) => pick("service", value)}
-          />
-
-          {chips.length > 0 ? (
-            <div className="filter-chips">
-              {chips.map((chip) => (
+        <div className="pf-toolbar">
+          <div className="pf-filters" role="group" aria-label="Filter projects by service">
+            {filterOptions.map((option) => {
+              const isActive = activeService === option;
+              return (
                 <button
+                  key={option}
                   type="button"
-                  className="filter-chip"
-                  key={`${chip.group}-${chip.value}`}
-                  onClick={() => drop(chip.group, chip.value)}
-                  aria-label={`Remove ${chip.value} filter`}
+                  className={`pf-filter${isActive ? " is-active" : ""}`}
+                  aria-pressed={isActive}
+                  onClick={() => setActiveService(option)}
                 >
-                  <span>{chip.value}</span>
-                  <span aria-hidden="true">×</span>
+                  {option}
                 </button>
-              ))}
+              );
+            })}
+          </div>
+
+          <div className="pf-toolbar__right">
+            <span className="pf-showing" aria-live="polite">
+              Showing <b>{visible.length}</b> of {projects.length}
+            </span>
+            <div className="pf-view" role="group" aria-label="Layout view">
+              <button
+                type="button"
+                className={view === "grid" ? "is-active" : ""}
+                aria-pressed={view === "grid"}
+                onClick={() => setView("grid")}
+              >
+                Grid
+              </button>
+              <button
+                type="button"
+                className={view === "list" ? "is-active" : ""}
+                aria-pressed={view === "list"}
+                onClick={() => setView("list")}
+              >
+                List
+              </button>
             </div>
-          ) : null}
+          </div>
         </div>
 
-        <div className="project-grid">
-          {visible.map((project, index) => (
-            <Fragment key={project.slug}>
-              <article className="project-tile">
-                <Link
-                  href={`/project/${project.slug}`}
-                  className="project-tile__thumb"
-                >
-                  <img
-                    src={project.thumb}
-                    alt={project.title}
-                    loading="lazy"
-                    width={1074}
-                    height={900}
-                  />
-                  <div className="project-tile__meta">
-                    <ul className="pill-list">
-                      {project.services.slice(0, 4).map((tag) => (
-                        <li key={tag}>
-                          <span>{tag}</span>
-                        </li>
+        {visible.length === 0 ? (
+          <div className="pf-empty">
+            <p>No projects match that filter yet.</p>
+            <button
+              type="button"
+              className="pf-filter is-active"
+              onClick={() => setActiveService("All")}
+            >
+              Show All Projects
+            </button>
+          </div>
+        ) : view === "grid" ? (
+          <div className="pf-grid">
+            {visible.map((project, index) => (
+              <Fragment key={project.slug}>
+                <article className="pf-card">
+                  <Link href={`/project/${project.slug}`} className="pf-card__media">
+                    <img
+                      src={project.thumb}
+                      alt={project.title}
+                      loading="lazy"
+                      width={1074}
+                      height={900}
+                    />
+                  </Link>
+                  <div className="pf-card__body">
+                    <div className="pf-card__tags">
+                      {project.services.slice(0, 3).map((tag) => (
+                        <span key={tag}>{tag}</span>
                       ))}
-                    </ul>
+                    </div>
+                    <h2 className="pf-card__title">
+                      <Link href={`/project/${project.slug}`}>{project.title}</Link>
+                    </h2>
                   </div>
+                </article>
+
+                {(index + 1) % 4 === 0 && index + 1 < visible.length ? (
+                  <InlineCtaStrip />
+                ) : null}
+              </Fragment>
+            ))}
+          </div>
+        ) : (
+          <ol className="pf-list">
+            {visible.map((project, index) => (
+              <li className="pf-list__row" key={project.slug}>
+                <Link href={`/project/${project.slug}`} className="pf-list__link">
+                  <span className="pf-list__idx">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="pf-list__title">{project.title}</span>
+                  <span className="pf-list__tags">
+                    {project.services.slice(0, 2).join(" · ")}
+                  </span>
+                  <span className="pf-list__arrow" aria-hidden="true">
+                    &rarr;
+                  </span>
                 </Link>
-
-                <div>
-                  <h2 className="block-title project-tile__title">
-                    <Link href={`/project/${project.slug}`}>{project.title}</Link>
-                  </h2>
-                </div>
-              </article>
-
-              {/* Break the grid with a CTA tile after every fourth project */}
-              {(index + 1) % 4 === 0 && index + 1 < visible.length ? (
-                <InlineCtaTile />
-              ) : null}
-            </Fragment>
-          ))}
-
-          {visible.length === 0 ? (
-            <p className="project-empty">
-              No projects match those filters yet — clear one to see more.
-            </p>
-          ) : null}
-        </div>
+              </li>
+            ))}
+          </ol>
+        )}
       </div>
     </section>
   );

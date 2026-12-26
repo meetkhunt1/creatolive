@@ -18,41 +18,48 @@ export default function ContactPage() {
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Contact", path: "/contact" }])} />
       <JsonLd data={faqJsonLd()} />
-      <section className="contact-section">
+      <section className="ct-hero section--full" aria-labelledby="ct-hero-title">
         <div className="container">
-          <div className="contact-grid">
-            <div className="contact-intro">
-              <h1 className="block-title contact-intro__title">
-                {contactIntro.title}
+          <div className="ct-grid">
+            <div className="ct-intro">
+              <p className="tagline">Get In Touch</p>
+              <h1 className="ct-title" id="ct-hero-title">
+                Let&apos;s Build Something <em>That Grows</em>
               </h1>
-              <div className="contact-intro__desc">
-                <p>{contactIntro.description}</p>
-              </div>
+              <p className="ct-desc">{contactIntro.description}</p>
 
-              <div className="contact-office">
-                <h2>{contactIntro.officeHeading}</h2>
-                <ul>
-                  <li>
+              <dl className="ct-channels" aria-label={contactIntro.officeHeading}>
+                <div className="ct-channel">
+                  <dt>01 &middot; Phone</dt>
+                  <dd>
                     <a href={brand.phoneHref}>{brand.phone}</a>
-                  </li>
-                  <li>
+                  </dd>
+                </div>
+                <div className="ct-channel">
+                  <dt>02 &middot; Email</dt>
+                  <dd>
                     <a href={brand.emailHref}>{brand.email}</a>
-                  </li>
-                  {brand.address ? (
-                    <li>
+                  </dd>
+                </div>
+                {brand.address ? (
+                  <div className="ct-channel">
+                    <dt>03 &middot; Studio</dt>
+                    <dd>
                       <span>{brand.address}</span>
-                    </li>
-                  ) : null}
-                </ul>
-              </div>
+                    </dd>
+                  </div>
+                ) : null}
+              </dl>
             </div>
 
-            <ContactForm />
+            <div className="ct-form-wrap">
+              <ContactForm />
+            </div>
           </div>
         </div>
       </section>
 
-      <Faq variant="plain" />
+      <Faq variant="plain" className="section--full" />
     </>
   );
 }

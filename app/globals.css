@@ -16,5 +16,6 @@
 @import "./styles/contact.css";
 @import "./styles/portfolio.css";
 @import "./styles/about.css";
+@import "./styles/services.css";
 @import "./styles/footer.css";
 @import "./styles/theme.css"; /* last — the reference look, see /reference */

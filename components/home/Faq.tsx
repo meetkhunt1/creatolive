@@ -10,17 +10,22 @@ type Props = {
   items?: { question: string; html: string }[];
   /** "boxed" = filled cards (home), "plain" = open list with rules (inner pages) */
   variant?: "boxed" | "plain";
+  className?: string;
 };
 
 export default function Faq({
   title = defaultFaq.title,
   items = defaultFaq.items,
   variant = "boxed",
+  className,
 }: Props) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className={`faq faq--${variant}`} id="faq">
+    <section
+      className={`faq faq--${variant}${className ? ` ${className}` : ""}`}
+      id="faq"
+    >
       <div className="container">
         <div className="faq__grid">
           <div className="faq__heading">
