@@ -1,0 +1,25 @@
+User-Agent: *
+Allow: /
+
+User-Agent: GPTBot
+User-Agent: OAI-SearchBot
+User-Agent: ChatGPT-User
+User-Agent: ClaudeBot
+User-Agent: Claude-User
+User-Agent: Claude-SearchBot
+User-Agent: anthropic-ai
+User-Agent: PerplexityBot
+User-Agent: Perplexity-User
+User-Agent: Google-Extended
+User-Agent: Applebot-Extended
+User-Agent: Bingbot
+User-Agent: CCBot
+User-Agent: meta-externalagent
+User-Agent: Amazonbot
+User-Agent: DuckAssistBot
+User-Agent: cohere-ai
+User-Agent: YouBot
+Allow: /
+
+Host: https://creatolive.com
+Sitemap: https://creatolive.com/sitemap.xml

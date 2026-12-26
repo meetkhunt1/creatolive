@@ -1,0 +1,67 @@
+# Creatolive
+
+> Creatolive helps businesses grow digitally. Our in-house team builds websites, runs Meta Ads and SEO, and develops apps that bring more customers.
+
+Creatolive is a digital marketing agency based in Rajkot, Gujarat, India, that helps businesses grow digitally, working with clients across Rajkot, Gujarat and beyond. A small, senior, fully in-house team runs website development, mobile app development, SEO and Meta Ads as one connected growth system, on clear package-based pricing.
+
+- Website: https://creatolive.com/
+- Email: info@creatolive.com
+- Phone: +91 7574985477
+
+## Services
+
+- [Website Development](https://creatolive.com/services#website-development): Fast WordPress and Shopify websites that turn visitors into enquiries: the base every other growth channel points to. We build on the platform that suits how you actually sell, then hand it over documented and easy for your team to run without us.
+- [Meta Ads](https://creatolive.com/services#meta-ads): Facebook and Instagram campaigns that put you in front of local buyers and bring steady enquiries, judged on leads, not likes. Creatives are tested and refreshed every month, and every campaign is reported against enquiries and revenue, not reach.
+- [Mobile App Development](https://creatolive.com/services#mobile-app-development): Cross-platform Flutter apps that keep customers coming back, shipped to both stores from one maintainable codebase. One codebase for iOS and Android keeps the build affordable and every later change lands on both platforms at once.
+- [Search Engine Optimization (SEO)](https://creatolive.com/services#search-engine-optimization): Local and national SEO that gets you found on Google when buyers search, and keeps bringing traffic month after month. Technical fixes first, then the content plan — the order that gets pages ranking instead of just published.
+
+## Pages
+
+- [Home](https://creatolive.com/): Overview of Creatolive's services, approach and selected work.
+- [About](https://creatolive.com/about): Who Creatolive is, how the team works and its process.
+- [Services](https://creatolive.com/services): Full service catalog and delivery process.
+- [Portfolio](https://creatolive.com/portfolio): Selected client projects.
+- [Contact](https://creatolive.com/contact): Enquiry form and contact details for a scoped proposal.
+
+## Case studies
+
+- [Aavilo](https://creatolive.com/project/aavilo): A direct-to-consumer pet wellness brand needed a faster, cleaner storefront and landing pages built specifically for paid traffic. Services: Shopify Development, Store Redesign, Landing Page Design, UI/UX Design, Responsive Development, Ecommerce.
+- [Baby Gains](https://creatolive.com/project/baby-gains): A children's fitness equipment brand needed a complete Shopify redesign that represents the brand properly and makes products easy to find. Services: Shopify Development, Store Redesign, UI/UX Design, Ecommerce.
+- [Hanson of Sonoma](https://creatolive.com/project/hanson-of-sonoma): A premium spirits and lifestyle brand needed an online experience that matches its positioning, with storytelling built into the purchase journey. Services: Shopify Development, Store Redesign, UI/UX Design, Ecommerce.
+- [Kitchen Corner](https://creatolive.com/project/kitchen-corner): A modular kitchen company needed a corporate site that establishes credibility and showcases its journey, expertise and completed projects. Services: WordPress Development, Website Design, UI/UX Design, Responsive Development.
+
+## FAQ
+
+### What sets Creatolive apart from other agencies?
+
+Three things distinguish us from most agencies:
+ - Specialists, not generalists: our team is made up of senior practitioners in the specific channels we sell, so the quality of the work stays in the top tier.
+ - A defined process: we've built a set of processes and project guarantees, refined over years of client work, that set a standard you won't find elsewhere.
+ - Strictly in-house: we don't rely on third-party outsourcing. An in-house team means focused attention and consistent quality on every project.
+
+### Can you show examples of work you've delivered?
+
+Absolutely — head to our portfolio page to see the range of projects we've delivered, from ecommerce builds to full brand systems.
+ If you have a question about any particular project, feel free to get in touch.
+
+### How much does a project cost?
+
+Pricing depends on three things:
+ - Scope: the number of templates, integrations and custom features involved.
+ - Complexity: bespoke functionality and third-party systems take longer than standard builds.
+ - Ongoing support: whether you want a monthly retainer for maintenance, content and campaign management.
+ We work to clear, package-based pricing rather than open-ended hourly billing. Book a consult and we'll scope your project and quote it properly.
+
+### How long does a project take?
+
+Most website projects run between 4 and 12 weeks. The timeline is driven by:
+ - Project complexity: more templates and integrations mean more build time.
+ - Content delivery: how quickly we receive copy, images and brand assets.
+ - Feedback cycles: how fast we can move through review rounds together.
+
+### What kind of support and maintenance do you offer?
+
+We offer support packages tailored to the project:
+ - Monthly maintenance: platform and plugin updates, backups, uptime and health monitoring.
+ - Advanced support retainers: ongoing feature work and new pages alongside a roadmap for upcoming projects.
+ - Campaign management: continuous SEO, social and paid-media work with monthly reporting.
